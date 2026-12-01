@@ -136,6 +136,7 @@ export interface PortfolioCategory {
   title: string;
   description: string;
   icon: string;
+  icon_gif?: string;
   color: string;
   banner_image: string;
   number: string;
@@ -262,6 +263,7 @@ export async function getPortfolioCategories(): Promise<PortfolioCategory[]> {
       title: doc.title || "",
       description: doc.description || "",
       icon: doc.icon || "",
+      icon_gif: doc.icon_gif || "",
       color: doc.color || "#FFD400",
       banner_image: doc.banner_image || "",
       number: doc.number || "",

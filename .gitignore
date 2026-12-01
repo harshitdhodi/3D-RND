@@ -13,10 +13,11 @@
 # testing
 /coverage
 
-# next.js (production build output tracked for VPS, cache/dev ignored)
-/.next/cache/
-/.next/dev/
+# next.js
+/.next/
 /out/
+/build/
+/dist/
 
 # misc
 .DS_Store

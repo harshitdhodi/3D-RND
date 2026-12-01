@@ -184,6 +184,9 @@ export default async function IndustryDetailPage({
           role: s.role || s.capabilities || staticMatch?.role || "INDUSTRY-FOCUSED SOLUTIONS",
           deliverablesSummary: s.deliverablesSummary || s.description || staticMatch?.deliverablesSummary || "",
           badge: s.badge || staticMatch?.badge || `0${idx + 1} // SOLUTION`,
+          image: s.image || (staticMatch as any)?.image || "",
+          image_title: s.image_title || "",
+          image_alt: s.image_alt || "",
         };
       });
     }
@@ -264,6 +267,12 @@ export default async function IndustryDetailPage({
       "retail-ecommerce": "/Industries/retail_mockup.png",
       "hospitality": "/Industries/hospitality_mockup.png",
       "education": "/Industries/education_mockup.png",
+      "real-estate": "/Industries/real-estate_mockup.png",
+      "startups-professional-services": "/Industries/startups_mockup.png",
+      "travel-tourism": "/Industries/travel_mockup.png",
+      "finance-fintech": "/Industries/finance_mockup.png",
+      "pharmaceuticals-life-sciences": "/Industries/pharma_mockup.png",
+      "agriculture-agritech": "/Industries/agriculture_mockup.png",
     };
     if (candidateImage && candidateImage.startsWith("/Industries/") && !candidateImage.includes("undefined")) {
       return candidateImage;
@@ -282,7 +291,7 @@ export default async function IndustryDetailPage({
   const combinedIndustry = {
     ...staticIndustry,
     ...industry,
-    image: resolveIndustryMockup(slug, industry.image || staticIndustry?.image),
+    image: resolveIndustryMockup(slug, industryDetail?.hero_image || industry.image || staticIndustry?.image),
     hero_tagline: industryDetail?.hero_tagline || industry.badge || staticIndustry?.badge || "INDUSTRY SOLUTIONS",
     tagline: industryDetail?.hero_heading || industry.tagline || staticIndustry?.tagline || industry.title,
     shortInfo: industryDetail?.hero_description || industry.short_info || staticIndustry?.shortInfo || industry.description || "",

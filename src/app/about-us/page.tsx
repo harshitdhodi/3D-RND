@@ -365,7 +365,14 @@ export default function AboutUsPage() {
                   {/* Right Column: Expanded Single Column Multi-Row Cards (8 cols) */}
                   <div className="lg:col-span-8 flex flex-col space-y-6">
                     {portfolioCategories.map((category, idx) => {
-                      const Icon = resolveIcon(category.icon, PILLAR_ICON_MAP[category.icon] || Cpu);
+                      const iconSource = category.icon_gif && category.icon_gif.trim() !== "" ? category.icon_gif : category.icon;
+                      const Icon = resolveIcon(iconSource, PILLAR_ICON_MAP[category.icon] || Cpu);
+                      const isGifOrImageIcon = Boolean(
+                        iconSource &&
+                          (iconSource.startsWith("/") ||
+                            iconSource.startsWith("http") ||
+                            /\.(gif|png|svg|webp|jpe?g|avif)(\?.*)?$/i.test(iconSource))
+                      );
                       const featureList = category.features
                         ? (Array.isArray(category.features) ? category.features : category.features.split(','))
                         : [];
@@ -384,8 +391,8 @@ export default function AboutUsPage() {
                           <div className="p-6 sm:p-8 md:w-1/2 flex flex-col justify-between relative z-10">
                             <div>
                               <div className="flex items-center justify-between mb-4">
-                                <div className="w-11 h-11 rounded-xl bg-[#FFD400]/10 border border-[#FFD400]/30 flex items-center justify-center text-[#FFD400] group-hover:bg-[#FFD400] group-hover:text-black transition-all group-hover:scale-110 group-hover:rotate-6 shrink-0 shadow-[0_0_15px_rgba(255,212,0,0.15)]">
-                                  <Icon className="w-5 h-5" />
+                                <div className={`w-11 h-11 rounded-xl bg-[#FFD400]/10 border border-[#FFD400]/30 flex items-center justify-center text-[#FFD400] transition-all group-hover:scale-110 group-hover:rotate-6 shrink-0 shadow-[0_0_15px_rgba(255,212,0,0.15)] overflow-hidden ${isGifOrImageIcon ? "group-hover:bg-[#FFD400]/20 group-hover:border-[#FFD400]" : "group-hover:bg-[#FFD400] group-hover:text-black"}`}>
+                                  <Icon className={isGifOrImageIcon ? "w-8 h-8 object-contain" : "w-5 h-5"} />
                                 </div>
                                 <span className="text-[10px] font-mono tracking-widest text-[#FFD400] font-bold uppercase px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 group-hover:border-[#FFD400]/40 transition-colors">
                                   {category.number} {"//"} {category.tag}

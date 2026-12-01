@@ -111,7 +111,10 @@ export default function IndustriesServedSection({
 
   const industries = rawList.map((ind) => ({
     ...ind,
-    icon: resolveIcon(ind.iconName, ICON_MAP[ind.iconName] || Factory),
+    icon: resolveIcon(
+      (ind as any).icon_gif && (ind as any).icon_gif.trim() !== "" ? (ind as any).icon_gif : ind.iconName,
+      ICON_MAP[ind.iconName] || Factory
+    ),
   }));
 
   useEffect(() => {

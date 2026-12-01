@@ -190,6 +190,12 @@ export default function IndustryDetailClientView({
             "retail-ecommerce": "/Industries/retail_mockup.png",
             "hospitality": "/Industries/hospitality_mockup.png",
             "education": "/Industries/education_mockup.png",
+            "real-estate": "/Industries/real-estate_mockup.png",
+            "startups-professional-services": "/Industries/startups_mockup.png",
+            "travel-tourism": "/Industries/travel_mockup.png",
+            "finance-fintech": "/Industries/finance_mockup.png",
+            "pharmaceuticals-life-sciences": "/Industries/pharma_mockup.png",
+            "agriculture-agritech": "/Industries/agriculture_mockup.png",
         };
         if (candidateImage && candidateImage.startsWith("/Industries/") && !candidateImage.includes("undefined")) {
             return candidateImage;
@@ -204,7 +210,7 @@ export default function IndustryDetailClientView({
         return staticMap[s] || "/Industries/manufacturing_mockup.png";
     };
 
-    const sectorImage = getSectorMockupImage(industry.slug, industry.image);
+    const sectorImage = getSectorMockupImage(industry.slug, industry.hero_image || industry.image);
 
     return (
         <div className="relative min-h-screen bg-[#050608] text-white selection:bg-[#FFD400] selection:text-black font-archia">
@@ -523,7 +529,9 @@ export default function IndustryDetailClientView({
                     <div className="w-full divide-y divide-white/10">
                         {industry.serviceCombinations?.map((combo: any, sIdx: number) => {
                             const isHovered = hoveredServiceIdx === sIdx;
-                            const comboImage = getServiceComboImage(combo.serviceTitle, combo.badge, sIdx);
+                            const comboImage = (combo.image && combo.image.trim() !== "")
+                                ? combo.image
+                                : getServiceComboImage(combo.serviceTitle, combo.badge, sIdx);
                             const stepNumber = String(sIdx + 1).padStart(2, "0");
 
                             return (
@@ -536,7 +544,7 @@ export default function IndustryDetailClientView({
                                 >
                                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                                         {/* Left Text Block */}
-                                        <div className="flex-1 space-y-2.5 pr-4">
+                                        <div className="flex-1 max-w-xl lg:max-w-2xl space-y-2.5 pr-4">
                                             <div className="flex items-baseline gap-4">
                                                 <span
                                                     className={`text-sm sm:text-base font-mono font-light tracking-wider transition-colors duration-200 ${isHovered ? "text-[#FFD400]" : "text-neutral-500"
@@ -545,13 +553,13 @@ export default function IndustryDetailClientView({
                                                     {stepNumber} /
                                                 </span>
                                                 <h3
-                                                    className={`font-[family-name:var(--font-syne)] text-xl sm:text-2xl lg:text-3xl font-light uppercase tracking-wide transition-colors duration-200 ${isHovered ? "text-[#FFD400]" : "text-white"
+                                                    className={`font-[family-name:var(--font-syne)] text-lg sm:text-xl lg:text-2xl font-light uppercase tracking-wide transition-colors duration-200 ${isHovered ? "text-[#FFD400]" : "text-white"
                                                         }`}
                                                 >
                                                     {combo.serviceTitle}
                                                 </h3>
                                             </div>
-                                            <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed pl-9 sm:pl-11 max-w-4xl">
+                                            <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed pl-9 sm:pl-11 max-w-xl">
                                                 {combo.deliverablesSummary}
                                             </p>
                                         </div>
@@ -560,17 +568,18 @@ export default function IndustryDetailClientView({
                                         <div className="flex items-center self-end md:self-center shrink-0">
                                             {/* Hover Image Preview (smoothly expands and reveals on hover just like Image 3) */}
                                             <div
-                                                className={`relative w-44 h-28 sm:w-56 sm:h-36 rounded-2xl overflow-hidden border border-white/20 shadow-2xl transition-all duration-300 ${isHovered
-                                                    ? "opacity-100 scale-100 translate-x-0 pointer-events-auto"
-                                                    : "opacity-0 scale-95 translate-x-4 pointer-events-none hidden sm:block w-0 sm:w-0"
+                                                className={`relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl transition-all duration-300 ${isHovered
+                                                    ? "w-full sm:w-72 md:w-80 lg:w-[360px] h-44 sm:h-48 md:h-52 lg:h-56 opacity-100 scale-100 translate-x-0 pointer-events-auto"
+                                                    : "w-0 h-44 sm:h-48 md:h-52 lg:h-56 opacity-0 scale-95 translate-x-4 pointer-events-none hidden sm:block"
                                                     }`}
                                             >
                                                 <Image
                                                     src={comboImage}
-                                                    alt={combo.serviceTitle}
+                                                    alt={combo.image_alt || combo.serviceTitle}
+                                                    title={combo.image_title || combo.serviceTitle}
                                                     fill
                                                     className="object-cover object-center"
-                                                    sizes="240px"
+                                                    sizes="(max-width: 768px) 100vw, 360px"
                                                 />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                                             </div>

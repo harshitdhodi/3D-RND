@@ -48,7 +48,7 @@ function recordHit(sourceUrl: string) {
   }).catch(() => {});
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Skip static files, Next internals, and APIs

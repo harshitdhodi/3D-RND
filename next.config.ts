@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
       },
       {
+        protocol: "https",
+        hostname: "www.admin.rndtechnosoft.com",
+      },
+      {
+        protocol: "https",
+        hostname: "admin.rndtechnosoft.com",
+      },
+      {
         protocol: "http",
         hostname: "localhost",
       },

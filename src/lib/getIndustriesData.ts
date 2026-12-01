@@ -140,6 +140,12 @@ export interface IndustryDetail {
   hero_tagline?: string;
   hero_heading?: string;
   hero_description?: string;
+  hero_image?: string;
+  hero_metrics_title?: string;
+  hero_metrics?: Array<{
+    label: string;
+    value: string;
+  }>;
   pillars_heading?: string;
   pillars_description?: string;
   pillars?: Array<{

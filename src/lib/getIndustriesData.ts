@@ -239,6 +239,7 @@ export interface IndustryItemData {
   iconName: string;
   icon_name?: string;
   icon?: string;
+  icon_gif?: string;
   heroMetrics: Array<{ label: string; value: string }>;
   works: Array<{ title: string; image?: string }>;
   featured_project?: string;
@@ -541,6 +542,7 @@ export async function getIndustriesData(): Promise<IndustryItemData[]> {
         iconName: resolvedIcon,
         icon_name: resolvedIcon,
         icon: resolvedIcon,
+        icon_gif: (doc as any).icon_gif || "",
         heroMetrics: (doc.hero_metrics && doc.hero_metrics.length > 0)
           ? doc.hero_metrics
           : (staticMatch?.heroMetrics || []),

@@ -19,9 +19,12 @@ import {
   Plane,
   Factory,
   Landmark,
+  FlaskConical,
+  Sprout,
 } from "lucide-react";
 import CyberButton from "@/components/CyberButton";
 import ServicesMegaMenu, { SERVICE_MEGA_CATEGORIES } from "@/components/ServicesMegaMenu";
+import { getIndustries } from "@/lib/getIndustriesData";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -76,7 +79,7 @@ export default function Navbar() {
     }, 200);
   };
 
-  const industryDropdownItems = [
+  const defaultIndustryDropdownItems = [
     {
       num: "01",
       title: "Manufacturing & Industrial",
@@ -147,7 +150,53 @@ export default function Navbar() {
       href: "/industries/finance-fintech",
       icon: Landmark,
     },
+    {
+      num: "11",
+      title: "Pharmaceuticals & Life Sciences",
+      category: "Life Sciences & Pharma",
+      href: "/industries/pharmaceuticals-life-sciences",
+      icon: FlaskConical,
+    },
+    {
+      num: "12",
+      title: "Agriculture & Agritech",
+      category: "Smart Agriculture",
+      href: "/industries/agriculture-agritech",
+      icon: Sprout,
+    },
   ];
+
+  const [industryDropdownItems, setIndustryDropdownItems] = useState(defaultIndustryDropdownItems);
+
+  useEffect(() => {
+    const SLUG_ICON_MAP: Record<string, any> = {
+      "manufacturing": Factory,
+      "healthcare": HeartPulse,
+      "food-fmcg": UtensilsCrossed,
+      "retail-ecommerce": ShoppingBag,
+      "hospitality": Hotel,
+      "education": GraduationCap,
+      "real-estate": Building2,
+      "startups-professional-services": Rocket,
+      "travel-tourism": Plane,
+      "finance-fintech": Landmark,
+      "pharmaceuticals-life-sciences": FlaskConical,
+      "agriculture-agritech": Sprout,
+    };
+    getIndustries().then((list) => {
+      if (Array.isArray(list) && list.length > 0) {
+        setIndustryDropdownItems(
+          list.map((ind, idx) => ({
+            num: ind.number || String(idx + 1).padStart(2, "0"),
+            title: ind.title,
+            category: ind.category || "Industry Solutions",
+            href: `/industries/${ind.slug}`,
+            icon: SLUG_ICON_MAP[ind.slug] || Factory,
+          }))
+        );
+      }
+    }).catch(() => {});
+  }, []);
 
   const navLinks = [
     { name: "Our Universe", href: "/about-us" },

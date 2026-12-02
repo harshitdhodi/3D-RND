@@ -25,6 +25,13 @@ export interface ContactInfoData {
   helper_card_2_desc?: string;
   helper_card_3_title?: string;
   helper_card_3_desc?: string;
+  // Homepage Mission CTA
+  home_badge?: string;
+  home_heading?: string;
+  home_desc_1?: string;
+  home_desc_2?: string;
+  home_right_title?: string;
+  home_right_desc?: string;
 }
 
 export const DEFAULT_CONTACT_INFO: ContactInfoData = {
@@ -52,6 +59,15 @@ export const DEFAULT_CONTACT_INFO: ContactInfoData = {
   helper_card_2_desc: "Let's discuss how our bespoke 3D WebGL, Next.js, and cloud platforms fit your goals.",
   helper_card_3_title: "Want to Give Feedback or Partner?",
   helper_card_3_desc: "We'd love to hear your thoughts and explore strategic technical collaborations.",
+  home_badge: "LET'S CONNECT | START A CONVERSATION",
+  home_heading: "HAVE A VISION?\nLET'S MAKE IT\nHAPPEN.",
+  home_desc_1:
+    "Whether you're looking to build smarter technology, accelerate digital growth, create a distinctive brand or produce compelling visual content, RND Technosoft is ready to bring your next big idea to life.",
+  home_desc_2:
+    "Tell us what you're envisioning. Let's explore the possibilities and build something that moves your business forward.",
+  home_right_title: "Let's Start Something Great.",
+  home_right_desc:
+    "Share a few details about your project. Our team will connect with you to understand your requirements and discuss the next steps.",
 };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3058";
@@ -103,6 +119,12 @@ export async function getContactInfo(): Promise<ContactInfoData> {
         helper_card_2_desc: data.helper_card_2_desc || DEFAULT_CONTACT_INFO.helper_card_2_desc,
         helper_card_3_title: data.helper_card_3_title || DEFAULT_CONTACT_INFO.helper_card_3_title,
         helper_card_3_desc: data.helper_card_3_desc || DEFAULT_CONTACT_INFO.helper_card_3_desc,
+        home_badge: data.home_badge || DEFAULT_CONTACT_INFO.home_badge,
+        home_heading: data.home_heading || DEFAULT_CONTACT_INFO.home_heading,
+        home_desc_1: data.home_desc_1 || DEFAULT_CONTACT_INFO.home_desc_1,
+        home_desc_2: data.home_desc_2 || DEFAULT_CONTACT_INFO.home_desc_2,
+        home_right_title: data.home_right_title || DEFAULT_CONTACT_INFO.home_right_title,
+        home_right_desc: data.home_right_desc || DEFAULT_CONTACT_INFO.home_right_desc,
       };
     }
   } catch (err) {

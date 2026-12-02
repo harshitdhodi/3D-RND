@@ -38,6 +38,7 @@ import {
     getIndustryConsultation,
     IndustryConsultationData,
     DEFAULT_INDUSTRY_CONSULTATION,
+    getSectorMockupImage,
 } from "@/lib/getIndustriesData";
 import {
     getSectionHeading,
@@ -333,15 +334,6 @@ export default function IndustriesIndexPage() {
         }
     };
 
-    const INDUSTRY_CARD_IMAGES: Record<string, string> = {
-        manufacturing: "/Industries/manufacturing_mockup.png",
-        healthcare: "/Industries/healthcare_mockup.png",
-        "food-fmcg": "/Industries/food_mockup.png",
-        "retail-ecommerce": "/Industries/retail_mockup.png",
-        hospitality: "/Industries/hospitality_mockup.png",
-        education: "/Industries/education_mockup.png",
-    };
-
     return (
         <div className="font-archia relative min-h-screen bg-[#050608] text-white selection:bg-[#FFD400] selection:text-black">
             <SpaceBackground />
@@ -434,7 +426,7 @@ export default function IndustriesIndexPage() {
                             {filteredIndustries.map((ind, idx) => {
                                 const Icon = getIndustryIcon(ind.slug);
                                 const previewWork = ind.works?.[0] || { title: ind.featured_project || "Flagship Solution" };
-                                const cardImage = ind.image || INDUSTRY_CARD_IMAGES[ind.slug] || previewWork?.image || "/Industries/manufacturing_mockup.png";
+                                const cardImage = getSectorMockupImage(ind.slug, ind.image || previewWork?.image);
                                 const showcaseTitle = ind.featured_project || previewWork?.title || "Flagship Architecture Solution";
 
                                 return (

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { getSectorMockupImage } from "@/lib/getIndustriesData";
 import {
     ArrowRight,
     ArrowUpRight,
@@ -180,34 +181,6 @@ export default function IndustryDetailClientView({
             "/RND our expertise/Media producttion.png",
         ];
         return fallbacks[index % fallbacks.length];
-    };
-
-    const getSectorMockupImage = (slug?: string, candidateImage?: string) => {
-        const staticMap: Record<string, string> = {
-            "manufacturing": "/Industries/manufacturing_mockup.png",
-            "healthcare": "/Industries/healthcare_mockup.png",
-            "food-fmcg": "/Industries/food_mockup.png",
-            "retail-ecommerce": "/Industries/retail_mockup.png",
-            "hospitality": "/Industries/hospitality_mockup.png",
-            "education": "/Industries/education_mockup.png",
-            "real-estate": "/Industries/real-estate_mockup.png",
-            "startups-professional-services": "/Industries/startups_mockup.png",
-            "travel-tourism": "/Industries/travel_mockup.png",
-            "finance-fintech": "/Industries/finance_mockup.png",
-            "pharmaceuticals-life-sciences": "/Industries/pharma_mockup.png",
-            "agriculture-agritech": "/Industries/agriculture_mockup.png",
-        };
-        if (candidateImage && candidateImage.startsWith("/Industries/") && !candidateImage.includes("undefined")) {
-            return candidateImage;
-        }
-        const s = (slug || "").toLowerCase();
-        for (const [key, path] of Object.entries(staticMap)) {
-            if (s.includes(key)) return path;
-        }
-        if (candidateImage && !candidateImage.startsWith("/uploads/") && candidateImage.trim() !== "") {
-            return candidateImage;
-        }
-        return staticMap[s] || "/Industries/manufacturing_mockup.png";
     };
 
     const sectorImage = getSectorMockupImage(industry.slug, industry.hero_image || industry.image);

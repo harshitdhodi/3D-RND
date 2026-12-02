@@ -1,12 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Rocket, Send, Sparkles, Phone, Mail, CheckCircle2 } from "lucide-react";
 import CyberButton from "@/components/CyberButton";
+import { getContactInfo, DEFAULT_CONTACT_INFO } from "@/lib/getContactInfo";
 
 export default function MissionCTASection() {
   const router = useRouter();
+  const [contactInfo, setContactInfo] = useState(DEFAULT_CONTACT_INFO);
+
+  useEffect(() => {
+    getContactInfo().then(setContactInfo);
+  }, []);
+
+  const primaryEmail =
+    contactInfo.email || contactInfo.emails?.[0] || "bdm@rndtechnosoft.com";
+  const primaryPhone =
+    contactInfo.phone || contactInfo.phones?.[0] || "+91-730 494 5823";
+  const headingLines = (
+    contactInfo.home_heading || "HAVE A VISION?\nLET'S MAKE IT\nHAPPEN."
+  ).split("\n");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -76,46 +90,59 @@ export default function MissionCTASection() {
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFD400]/10 border border-[#FFD400]/30 text-[#FFD400] text-xs font-mono font-medium tracking-[0.25em] uppercase mb-6">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>LET&apos;S CONNECT | START A CONVERSATION</span>
+                <span>{contactInfo.home_badge}</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-[family-name:var(--font-syne)] font-bold tracking-tight leading-[1.1] uppercase text-white mb-8">
-                HAVE A VISION?
-                <br />
-                LET&apos;S MAKE IT
-                <br />
-                HAPPEN.
+                {headingLines.map((line, i) => (
+                  <span key={i}>
+                    {line}
+                    {i < headingLines.length - 1 && <br />}
+                  </span>
+                ))}
               </h2>
 
               <div className="space-y-5 mb-8">
-                <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
-                  Whether you&apos;re looking to build smarter technology, accelerate digital growth, create a distinctive brand or produce compelling visual content, RND Technosoft is ready to bring your next big idea to life.
-                </p>
+                {contactInfo.home_desc_1 && (
+                  <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
+                    {contactInfo.home_desc_1}
+                  </p>
+                )}
 
-                <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
-                  Tell us what you&apos;re envisioning. Let&apos;s explore the possibilities and build something that moves your business forward.
-                </p>
+                {contactInfo.home_desc_2 && (
+                  <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
+                    {contactInfo.home_desc_2}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-3 pt-6 border-t border-white/10">
                 <a
-                  href="mailto:bdm@rndtechnosoft.com"
+                  href={`mailto:${primaryEmail}`}
                   className="flex items-start gap-3 text-sm hover:text-[#FFD400] transition-colors group"
                 >
                   <Mail className="w-4 h-4 text-[#FFD400] mt-0.5 shrink-0" />
                   <div>
-                    <span className="block text-white/50 text-xs font-mono uppercase tracking-wider mb-0.5">WRITE US:</span>
-                    <span className="text-white group-hover:text-[#FFD400]">bdm@rndtechnosoft.com</span>
+                    <span className="block text-white/50 text-xs font-mono uppercase tracking-wider mb-0.5">
+                      {(contactInfo.email_card_title || "WRITE US").toUpperCase()}:
+                    </span>
+                    <span className="text-white group-hover:text-[#FFD400]">
+                      {primaryEmail}
+                    </span>
                   </div>
                 </a>
                 <a
-                  href="tel:+917304945823"
+                  href={`tel:${primaryPhone.replace(/[^\d+]/g, "")}`}
                   className="flex items-start gap-3 text-sm hover:text-[#FFD400] transition-colors group"
                 >
                   <Phone className="w-4 h-4 text-[#FFD400] mt-0.5 shrink-0" />
                   <div>
-                    <span className="block text-white/50 text-xs font-mono uppercase tracking-wider mb-0.5">PHONE:</span>
-                    <span className="text-white group-hover:text-[#FFD400]">+91-730 494 5823</span>
+                    <span className="block text-white/50 text-xs font-mono uppercase tracking-wider mb-0.5">
+                      PHONE:
+                    </span>
+                    <span className="text-white group-hover:text-[#FFD400]">
+                      {primaryPhone}
+                    </span>
                   </div>
                 </a>
               </div>
@@ -125,10 +152,10 @@ export default function MissionCTASection() {
             <div className="lg:col-span-6">
               <div className="p-7 sm:p-9 rounded-2xl bg-[#050608]/90 backdrop-blur-xl border border-white/10 shadow-2xl">
                 <h3 className="text-xl sm:text-2xl font-bold font-[family-name:var(--font-syne)] text-white mb-3">
-                  Let&apos;s Start Something Great.
+                  {contactInfo.home_right_title}
                 </h3>
                 <p className="text-sm text-white/60 leading-relaxed mb-8">
-                  Share a few details about your project. Our team will connect with you to understand your requirements and discuss the next steps.
+                  {contactInfo.home_right_desc}
                 </p>
 
                 {submitted ? (

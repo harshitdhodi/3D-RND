@@ -1,11 +1,17 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  getPageBannerBySection,
+  resolveBannerSectionFromPath,
+  PageBannerItem,
+} from "@/lib/getPageBanners";
 
 export interface BreadcrumbItem {
   label: string;
@@ -27,6 +33,7 @@ export interface PageBannerProps {
   size?: "default" | "compact";
   imgtitle?: string;
   altname?: string;
+  sectionName?: string;
 }
 
 // Well-known section route mappings for automatic breadcrumb linking
@@ -62,24 +69,47 @@ export default function PageBanner({
   size = "default",
   imgtitle,
   altname,
+  sectionName,
 }: PageBannerProps) {
+  const pathname = usePathname();
+  const [dynamicBanner, setDynamicBanner] = useState<PageBannerItem | null>(null);
   const bannerRef = useRef<HTMLElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const resolvedSection = sectionName || resolveBannerSectionFromPath(pathname);
+    if (!resolvedSection) return;
+    let active = true;
+    getPageBannerBySection(resolvedSection).then((data) => {
+      if (active && data) {
+        setDynamicBanner(data);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [sectionName, pathname]);
+
+  const effectiveTitle = dynamicBanner?.title || title;
+  const effectiveImage = dynamicBanner?.image || imageSrc;
+  const effectiveBreadcrumb = dynamicBanner?.breadcrumb || breadcrumb;
+  const effectiveImgTitle = dynamicBanner?.imgtitle || imgtitle;
+  const effectiveAltName = dynamicBanner?.altname || altname;
 
   let firstLine = "";
   let secondLine = "";
 
   if (subtitle) {
-    firstLine = title;
+    firstLine = effectiveTitle;
     secondLine = subtitle;
-  } else if (title && title.includes(" ")) {
-    const parts = title.trim().split(/\s+/);
+  } else if (effectiveTitle && effectiveTitle.includes(" ")) {
+    const parts = effectiveTitle.trim().split(/\s+/);
     firstLine = parts[0];
     secondLine = parts.slice(1).join(" ");
   } else {
     firstLine = "";
-    secondLine = title || "";
+    secondLine = effectiveTitle || "";
   }
 
   useEffect(() => {
@@ -265,7 +295,7 @@ export default function PageBanner({
     }
 
     // 2. Process current breadcrumb / title
-    const rawBreadcrumb = breadcrumb || title;
+    const rawBreadcrumb = effectiveBreadcrumb || effectiveTitle;
     if (rawBreadcrumb) {
       // Split on slashes if provided as compound string (e.g., "PORTFOLIO / CATEGORY / PROJECT")
       if (rawBreadcrumb.includes(" / ") || rawBreadcrumb.includes(" /") || rawBreadcrumb.includes("/ ")) {
@@ -309,9 +339,9 @@ export default function PageBanner({
           className="relative w-full h-full will-change-transform"
         >
           <Image
-            src={imageSrc}
-            alt={altname || (title ? `${title} Banner` : "RnD Technosoft Banner")}
-            title={imgtitle || (title ? `${title} Banner` : "RnD Technosoft Banner")}
+            src={effectiveImage}
+            alt={effectiveAltName || (effectiveTitle ? `${effectiveTitle} Banner` : "RnD Technosoft Banner")}
+            title={effectiveImgTitle || (effectiveTitle ? `${effectiveTitle} Banner` : "RnD Technosoft Banner")}
             fill
             priority
             unoptimized

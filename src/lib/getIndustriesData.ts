@@ -771,3 +771,36 @@ export async function getIndustryConsultation(): Promise<IndustryConsultationDat
     return DEFAULT_INDUSTRY_CONSULTATION;
   }
 }
+
+const SECTOR_MOCKUP_MAP: Record<string, string> = {
+  manufacturing: "/Industries/manufacturing_mockup.png",
+  healthcare: "/Industries/healthcare_mockup.png",
+  "food-fmcg": "/Industries/food_mockup.png",
+  "retail-ecommerce": "/Industries/retail_mockup.png",
+  hospitality: "/Industries/hospitality_mockup.png",
+  education: "/Industries/education_mockup.png",
+  "real-estate": "/Industries/real-estate_mockup.png",
+  "startups-professional-services": "/Industries/startups_mockup.png",
+  "travel-tourism": "/Industries/travel_mockup.png",
+  "finance-fintech": "/Industries/finance_mockup.png",
+  "pharmaceuticals-life-sciences": "/Industries/pharma_mockup.png",
+  "agriculture-agritech": "/Industries/agriculture_mockup.png",
+};
+
+/**
+ * Resolves the showcase/viewport mockup image for an industry slug,
+ * preferring `/Industries/...` assets and avoiding broken `/uploads/...` paths.
+ */
+export function getSectorMockupImage(slug?: string, candidateImage?: string): string {
+  if (candidateImage && candidateImage.startsWith("/Industries/") && !candidateImage.includes("undefined")) {
+    return candidateImage;
+  }
+  const s = (slug || "").toLowerCase();
+  for (const [key, path] of Object.entries(SECTOR_MOCKUP_MAP)) {
+    if (s.includes(key)) return path;
+  }
+  if (candidateImage && !candidateImage.startsWith("/uploads/") && candidateImage.trim() !== "") {
+    return candidateImage;
+  }
+  return SECTOR_MOCKUP_MAP[s] || "/Industries/manufacturing_mockup.png";
+}

@@ -12,6 +12,7 @@ import {
   resolveBannerSectionFromPath,
   PageBannerItem,
 } from "@/lib/getPageBanners";
+import { resolveImageUrl } from "@/lib/resolveImageUrl";
 
 export interface BreadcrumbItem {
   label: string;
@@ -92,7 +93,7 @@ export default function PageBanner({
   }, [sectionName, pathname]);
 
   const effectiveTitle = dynamicBanner?.title || title;
-  const effectiveImage = dynamicBanner?.image || imageSrc;
+  const effectiveImage = resolveImageUrl(dynamicBanner?.image || imageSrc) || imageSrc;
   const effectiveBreadcrumb = dynamicBanner?.breadcrumb || breadcrumb;
   const effectiveImgTitle = dynamicBanner?.imgtitle || imgtitle;
   const effectiveAltName = dynamicBanner?.altname || altname;

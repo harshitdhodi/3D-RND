@@ -788,19 +788,24 @@ const SECTOR_MOCKUP_MAP: Record<string, string> = {
 };
 
 /**
- * Resolves the showcase/viewport mockup image for an industry slug,
- * preferring `/Industries/...` assets and avoiding broken `/uploads/...` paths.
+ * Resolves the showcase/viewport image for an industry slug,
+ * preferring the CMS/candidate image and falling back to `/Industries/...` mockups.
  */
 export function getSectorMockupImage(slug?: string, candidateImage?: string): string {
-  if (candidateImage && candidateImage.startsWith("/Industries/") && !candidateImage.includes("undefined")) {
-    return candidateImage;
+  const trimmed = candidateImage?.trim();
+  if (
+    trimmed &&
+    !trimmed.includes("undefined") &&
+    trimmed !== "/uploads/industry_default.webp"
+  ) {
+    if (trimmed.startsWith("/uploads/")) {
+      return `${API_BASE_URL}${trimmed}`;
+    }
+    return trimmed;
   }
   const s = (slug || "").toLowerCase();
   for (const [key, path] of Object.entries(SECTOR_MOCKUP_MAP)) {
     if (s.includes(key)) return path;
-  }
-  if (candidateImage && !candidateImage.startsWith("/uploads/") && candidateImage.trim() !== "") {
-    return candidateImage;
   }
   return SECTOR_MOCKUP_MAP[s] || "/Industries/manufacturing_mockup.png";
 }

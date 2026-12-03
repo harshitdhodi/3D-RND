@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { resolveImageUrl } from "@/lib/resolveImageUrl";
 import {
   Headphones,
   ArrowUpRight,
@@ -1063,7 +1064,7 @@ export default function WhyChooseSection({
 
                   <div className="relative w-full h-full max-w-[340px] sm:max-w-[380px] aspect-[3/4] flex items-center justify-center animate-subtle-float">
                     <Image
-                      src={whyData.hero.image || "/uploads/whychooseus.png"}
+                      src={resolveImageUrl(whyData.hero.image || "/uploads/whychooseus.png")}
                       alt={whyData.hero.altname || "Why Choose RnD Technosoft Astronaut"}
                       title={whyData.hero.imgtitle || undefined}
                       fill

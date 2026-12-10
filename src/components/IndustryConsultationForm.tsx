@@ -23,6 +23,7 @@ export default function IndustryConsultationForm({
     const [inquiryIndustry, setInquiryIndustry] = useState(defaultIndustry || industries[0] || "");
     const [formSubmitted, setFormSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
     useEffect(() => {
         if (defaultIndustry) {
@@ -42,6 +43,7 @@ export default function IndustryConsultationForm({
     const handleFormSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsSubmitting(true);
+        setErrorMessage(null);
         try {
             const res = await fetch("/api/contact", {
                 method: "POST",
@@ -60,14 +62,13 @@ export default function IndustryConsultationForm({
             });
             const data = await res.json();
             if (!res.ok || !data.success) {
-                console.warn("Industry form submit warning:", data.error);
+                throw new Error(data.error || "Failed to submit inquiry. Please try again.");
             }
             setFormSubmitted(true);
             router.push("/thank-you?type=industry");
-        } catch (err) {
+        } catch (err: any) {
             console.error("Industry form submit error:", err);
-            setFormSubmitted(true);
-            router.push("/thank-you?type=industry");
+            setErrorMessage(err.message || "Failed to submit inquiry. Please try again.");
         } finally {
             setIsSubmitting(false);
         }
@@ -89,6 +90,11 @@ export default function IndustryConsultationForm({
                 </div>
             ) : (
                 <form onSubmit={handleFormSubmit} className="space-y-4">
+                    {errorMessage && (
+                        <div className="p-3 bg-red-500/10 border border-red-500/40 text-red-400 text-xs font-mono">
+                            {errorMessage}
+                        </div>
+                    )}
                     {/* Form header */}
                     <div className="pb-3 border-b border-white/10">
                         <h3 className="font-[family-name:var(--font-syne)] text-lg font-bold text-white uppercase tracking-tight">

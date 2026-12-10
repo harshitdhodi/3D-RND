@@ -89,6 +89,7 @@ export default function InsightDetailView({
   // Inquiry form states
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formLoading, setFormLoading] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -198,8 +199,9 @@ export default function InsightDetailView({
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormLoading(true);
+    setFormError(null);
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -215,12 +217,15 @@ export default function InsightDetailView({
           collection: "inquiry",
         }),
       });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Failed to send message. Please try again.");
+      }
       setFormSubmitted(true);
       router.push("/thank-you?type=consultation");
-    } catch (err) {
+    } catch (err: any) {
       console.error("Consultation form submit error:", err);
-      setFormSubmitted(true);
-      router.push("/thank-you?type=consultation");
+      setFormError(err.message || "Failed to send message. Please try again.");
     } finally {
       setFormLoading(false);
     }
@@ -940,6 +945,11 @@ export default function InsightDetailView({
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="space-y-4">
+                  {formError && (
+                    <div className="p-3 bg-red-500/10 border border-red-500/40 text-red-400 text-xs font-mono">
+                      {formError}
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-1.5">

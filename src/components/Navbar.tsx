@@ -25,6 +25,7 @@ import {
 import CyberButton from "@/components/CyberButton";
 import ServicesMegaMenu, { SERVICE_MEGA_CATEGORIES } from "@/components/ServicesMegaMenu";
 import { getIndustries } from "@/lib/getIndustriesData";
+import { getFooterInfo, DEFAULT_FOOTER_INFO } from "@/lib/getFooterInfo";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -167,8 +168,12 @@ export default function Navbar() {
   ];
 
   const [industryDropdownItems, setIndustryDropdownItems] = useState(defaultIndustryDropdownItems);
+  const [logoSrc, setLogoSrc] = useState<string>(DEFAULT_FOOTER_INFO.logo || "/logo.svg");
 
   useEffect(() => {
+    getFooterInfo().then((info) => {
+      if (info.logo) setLogoSrc(info.logo);
+    }).catch(() => {});
     const SLUG_ICON_MAP: Record<string, any> = {
       "manufacturing": Factory,
       "healthcare": HeartPulse,
@@ -223,7 +228,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-3 group shrink-0">
           <div className="pr-2 sm:pr-3 rounded-xl transition-all flex items-center">
             <img
-              src="/logo.svg"
+              src={logoSrc}
               alt="RND Technosoft Logo"
               className="h-8 sm:h-11 md:h-12 lg:h-14 xl:h-16 w-auto object-contain transition-transform group-hover:scale-[1.03]"
             />

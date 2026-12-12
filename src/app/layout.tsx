@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import GlobalCursor from "@/components/GlobalCursor";
 import ExtensionHydrationSuppressor from "@/components/ExtensionHydrationSuppressor";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { getFooterInfo } from "@/lib/getFooterInfo";
 import "./globals.css";
 
 const plusJakarta = localFont({
@@ -66,7 +67,11 @@ const archia = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const footerInfo = await getFooterInfo();
+  const faviconUrl = footerInfo.favicon || "/favicon.png";
+
+  return {
   metadataBase: new URL("https://rndtechnosoft.com"),
   title: {
     default:
@@ -110,9 +115,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: faviconUrl,
+    shortcut: faviconUrl,
+    apple: faviconUrl,
   },
   alternates: {
     canonical: "/",
@@ -143,7 +148,8 @@ export const metadata: Metadata = {
       "Custom web development, mobile apps, digital marketing, SEO, branding, design and media production services by RND Technosoft.",
     images: ["/images/nebula_cloud_os_3d.jpg"],
   },
-};
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

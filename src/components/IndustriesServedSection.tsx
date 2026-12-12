@@ -241,18 +241,17 @@ export default function IndustriesServedSection({
 
       {/* ═══ 1. HEADER (Scrolls naturally up before cards stick) ═══ */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-16 sm:pt-24 md:pt-28 pb-8 sm:pb-14">
-        <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-3xl lg:max-w-4xl min-w-0">
+        <div ref={headerRef} className="flex flex-col items-center text-center gap-6">
+          <div className="max-w-3xl lg:max-w-4xl min-w-0 mx-auto">
             {heading.badge && (
-              <div className="flex items-center gap-2.5 sm:gap-3 mb-3">
-                <span className="w-6 sm:w-10 h-[2px] bg-[#FFD400] shrink-0" />
+              <div className="flex items-center justify-center mb-3">
                 <span className="text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.25em] text-[#FFD400] font-mono font-semibold break-words">
                   {heading.badge}
                 </span>
               </div>
             )}
 
-            <h2 className="font-[family-name:var(--font-syne)] text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white uppercase tracking-tight leading-[1.15] sm:leading-[1.12] mb-3 sm:mb-4">
+            <h2 className="font-[family-name:var(--font-syne)] text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white uppercase tracking-tight leading-[1.15] sm:leading-[1.12] mb-3 sm:mb-4">
               {heading.title}
             </h2>
 
@@ -263,7 +262,7 @@ export default function IndustriesServedSection({
             )}
 
             {heading.tagline && (
-              <p className="text-xs sm:text-base md:text-lg text-neutral-300 leading-relaxed font-light max-w-2xl">
+              <p className="text-xs sm:text-base md:text-lg text-neutral-300 leading-relaxed font-light max-w-2xl mx-auto">
                 {heading.tagline}
               </p>
             )}

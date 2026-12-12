@@ -477,11 +477,6 @@ export default function PortfolioSlugPage() {
                           </h3>
                         </div>
 
-                        {/* Index Badge */}
-                        <div className="absolute top-4 left-4 font-mono text-xs text-white px-3 py-1.5 rounded-lg bg-black/80 border border-white/20 backdrop-blur-sm">
-                          [{proj.index}]
-                        </div>
-
                         {/* Featured Badge */}
                         {proj.is_featured && (
                           <div className="absolute top-4 right-4 inline-flex items-center gap-1 text-[10px] uppercase font-mono text-[#FFD400] px-2.5 py-1 rounded-lg bg-black/80 border border-[#FFD400]/40 backdrop-blur-sm">

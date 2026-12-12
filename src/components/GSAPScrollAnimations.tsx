@@ -27,17 +27,28 @@ export default function GSAPScrollAnimations() {
 
         textNodes.forEach((textNode) => {
           const text = textNode.nodeValue || "";
-          const span = document.createElement("span");
-          span.className = "inline-block";
-          span.innerHTML = text
-            .split("")
-            .map((char) =>
-              char === " "
-                ? "&nbsp;"
-                : `<span class="global-wave-char inline-block will-change-transform">${char}</span>`
-            )
-            .join("");
-          textNode.parentNode?.replaceChild(span, textNode);
+          const wrapper = document.createElement("span");
+          const tokens = text.split(/(\s+)/);
+
+          tokens.forEach((token) => {
+            if (!token) return;
+            if (/^\s+$/.test(token)) {
+              wrapper.appendChild(document.createTextNode(" "));
+            } else {
+              const wordSpan = document.createElement("span");
+              wordSpan.className = "inline-block whitespace-nowrap";
+              for (const char of token) {
+                const charSpan = document.createElement("span");
+                charSpan.className =
+                  "global-wave-char inline-block will-change-transform";
+                charSpan.textContent = char;
+                wordSpan.appendChild(charSpan);
+              }
+              wrapper.appendChild(wordSpan);
+            }
+          });
+
+          textNode.parentNode?.replaceChild(wrapper, textNode);
         });
 
         return el.querySelectorAll<HTMLElement>(".global-wave-char");

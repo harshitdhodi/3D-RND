@@ -328,6 +328,7 @@ export default function PageBanner({
   return (
     <section
       ref={bannerRef}
+      data-page-banner="true"
       className={`relative z-10 w-full ${heightClass} bg-[#050608] text-white flex flex-col justify-end overflow-hidden select-none px-4 sm:px-8 lg:px-12 ${className}`}
     >
       {/* Background Image: Smooth Slow Zoom on Open + Scroll Parallax */}

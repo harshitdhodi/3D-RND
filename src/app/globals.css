@@ -177,6 +177,15 @@ h1, h2, h3, h4, h5, h6 {
   text-transform: uppercase !important;
 }
 
+/* PageBanner: Ensure first-line h1 matches second-line bold uppercase styling inside .font-archia */
+[data-page-banner] h1,
+[data-page-banner] h1 *,
+.font-archia [data-page-banner] h1,
+.font-archia [data-page-banner] h1 * {
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+
 #home .font-mono,
 #home [class*="font-mono"],
 .font-archia #home .font-mono,

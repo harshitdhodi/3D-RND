@@ -154,7 +154,7 @@ export default function MissionCTASection() {
                 <h3 className="text-xl sm:text-2xl font-bold font-[family-name:var(--font-syne)] text-white mb-3">
                   {contactInfo.home_right_title}
                 </h3>
-                <p className="text-sm text-white/60 leading-relaxed mb-8">
+                <p className="text-sm sm:text-base font-[family-name:var(--font-syne)] font-light text-white/60 leading-relaxed mb-8">
                   {contactInfo.home_right_desc}
                 </p>
 

@@ -131,6 +131,7 @@ export default function PortfolioProjectCaseStudyView({
       {/* Page Banner with Deep Breadcrumb Navigation */}
       <PageBanner
         title={project.title.toUpperCase()}
+        titleAs="div"
         breadcrumbs={[
           { label: "PORTFOLIO", href: "/portfolio" },
           { label: catTitle.toUpperCase(), href: `/portfolio/${catSlug}` },

@@ -252,6 +252,7 @@ export default function InsightDetailView({
       {/* Page Banner with slug in Title Format */}
       <PageBanner
         title={bannerTitle}
+        titleAs="div"
         breadcrumbs={[
           { label: "INSIGHTS", href: "/insights" },
           { label: bannerTitle.toUpperCase(), href: `/insights/${article.slug}` },

@@ -22,19 +22,6 @@ export const metadata: Metadata = {
     "RND Technosoft | Technology, Digital Marketing & Creative Solutions",
   description:
     "RND Technosoft is a full-service digital agency delivering custom web development, mobile apps, software, e-commerce, SEO, digital marketing, branding, design and media production to help businesses grow online.",
-  keywords: [
-    "RND Technosoft",
-    "digital agency",
-    "web development company",
-    "custom website development",
-    "mobile app development",
-    "SEO services",
-    "digital marketing agency",
-    "branding and design",
-    "media production",
-    "videography",
-    "photography",
-  ],
   alternates: {
     canonical: "/",
   },

@@ -4,15 +4,6 @@ export const metadata: Metadata = {
   title: "Insights & Articles | RND Technosoft Digital Knowledge Hub",
   description:
     "Explore insights, articles and resources on web development, mobile apps, digital marketing, SEO, social media, branding, design and media production from RND Technosoft's team of experts.",
-  keywords: [
-    "RND Technosoft insights",
-    "digital marketing articles",
-    "web development blog",
-    "SEO insights",
-    "branding articles",
-    "digital agency blog",
-    "technology insights",
-  ],
   alternates: {
     canonical: "/insights",
   },

@@ -369,9 +369,9 @@ export default function CareerPage() {
                                 <Sparkles className="w-3.5 h-3.5" />
                                 <span>{heroData?.tagline || "R&D ENGINEERING ATELIER"}</span>
                             </div>
-                            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-syne)] font-bold text-white uppercase tracking-tight leading-tight">
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-syne)] font-bold text-white uppercase tracking-tight leading-tight">
                                 {heroData?.title || "Build the Future of Digital & Spatial Systems"}
-                            </h1>
+                            </h2>
                             <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed whitespace-pre-line">
                                 {(heroData?.description || "We are an elite squad of spatial 3D architects, full-stack engineers, and creative technologists pushing the limits of the web. Explore high-autonomy opportunities mapped across our core engineering disciplines.").trim()}
                             </p>

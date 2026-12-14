@@ -4,14 +4,6 @@ export const metadata: Metadata = {
   title: "About RND Technosoft | Our Story, Expertise & Approach",
   description:
     "Learn about RND Technosoft, a full-service digital agency combining technology, digital marketing, branding and media production to help businesses grow, connect with audiences and build a stronger online presence.",
-  keywords: [
-    "about RND Technosoft",
-    "digital agency",
-    "digital growth partner",
-    "technology solutions company",
-    "digital transformation agency",
-    "RND Technosoft team",
-  ],
   alternates: {
     canonical: "/about-us",
   },

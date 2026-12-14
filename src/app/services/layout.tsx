@@ -4,21 +4,6 @@ export const metadata: Metadata = {
   title: "Our Services | Technology, Marketing, Branding & Media",
   description:
     "Explore RND Technosoft's full range of digital services: custom web development, mobile apps, custom software, e-commerce, SEO, social media marketing, PPC advertising, branding, logo design, graphic design, videography and photography.",
-  keywords: [
-    "RND Technosoft services",
-    "web development services",
-    "mobile app development",
-    "custom software development",
-    "e-commerce development",
-    "SEO services",
-    "social media marketing",
-    "PPC advertising",
-    "branding services",
-    "logo design",
-    "graphic design",
-    "videography services",
-    "photography services",
-  ],
   alternates: {
     canonical: "/services",
   },

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getIndustries, getIndustryDetail, getIndustryWorks, getIndustryConsultation, getSectorMockupImage } from "@/lib/getIndustriesData";
 import { industriesList } from "@/data/industriesData";
 import IndustryDetailClientView from "@/components/IndustryDetailClientView";
+import { getCanonicalUrl, normalizeMetadataText } from "@/lib/siteUrl";
 
 export const dynamic = 'force-dynamic';
 export const dynamicParams = true;
@@ -32,7 +33,7 @@ export async function generateMetadata({
     };
   }
 
-  const pageUrl = `https://rndtechnosoft.com/industries/${industry.slug}`;
+  const pageUrl = getCanonicalUrl(`/industries/${industry.slug}`);
 
   // Custom metadata for manufacturing, healthcare, food-fmcg, retail-ecommerce, hospitality, and education
   const isManufacturing = industry.slug === "manufacturing";
@@ -81,23 +82,8 @@ export async function generateMetadata({
                   : `${((industry as any).short_info || (industry as any).shortInfo || (industry as any).description || "").slice(0, 155)}...`;
 
   return {
-    title: metaTitle,
-    description: metaDescription,
-    keywords: [
-      industry.title,
-      `${industry.title} digital solutions`,
-      `${industry.title} software solutions`,
-      industry.category,
-      industry.badge,
-      "RND Technosoft",
-      "web development",
-      "custom software",
-      "digital marketing",
-      "SEO services",
-      "branding and design",
-      "media production",
-      "Industry Solutions",
-    ],
+    title: normalizeMetadataText(metaTitle),
+    description: normalizeMetadataText(metaDescription),
     alternates: {
       canonical: pageUrl,
     },

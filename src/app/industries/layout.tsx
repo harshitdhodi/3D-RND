@@ -4,16 +4,6 @@ export const metadata: Metadata = {
   title: "Industries We Serve | RND Technosoft Digital Solutions",
   description:
     "RND Technosoft delivers tailored digital solutions across manufacturing, healthcare, food & FMCG, retail & e-commerce, hospitality and education industries — combining technology, marketing, branding and media production.",
-  keywords: [
-    "RND Technosoft industries",
-    "manufacturing digital solutions",
-    "healthcare digital solutions",
-    "food and FMCG digital solutions",
-    "retail e-commerce solutions",
-    "hospitality digital solutions",
-    "education digital solutions",
-    "industry digital transformation",
-  ],
   alternates: {
     canonical: "/industries",
   },

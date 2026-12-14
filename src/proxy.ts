@@ -50,6 +50,37 @@ function recordHit(sourceUrl: string) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const normalizedPath = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0].trim();
+  const requestHost = (forwardedHost || request.headers.get('host') || request.nextUrl.hostname)
+    .split(':')[0]
+    .toLowerCase();
+
+  if (requestHost === 'www.rndtechnosoft.com') {
+    const targetUrl = request.nextUrl.clone();
+    targetUrl.hostname = 'rndtechnosoft.com';
+    targetUrl.protocol = 'https:';
+    targetUrl.port = '';
+    return NextResponse.redirect(targetUrl, 301);
+  }
+
+  if (
+    process.env.NODE_ENV === 'production' &&
+    ['/astronaut-test', '/video-cursor-test'].some(
+      (testPath) => normalizedPath === testPath || normalizedPath.startsWith(`${testPath}/`),
+    )
+  ) {
+    return new NextResponse('Not Found', { status: 404 });
+  }
+
+  if (normalizedPath === '/contact' || normalizedPath === '/blogs' || normalizedPath.startsWith('/blogs/')) {
+    const targetUrl = request.nextUrl.clone();
+    targetUrl.pathname =
+      normalizedPath === '/contact'
+        ? '/contact-us'
+        : `/insights${normalizedPath.slice('/blogs'.length)}`;
+    return NextResponse.redirect(targetUrl, 301);
+  }
 
   // Skip static files, Next internals, and APIs
   if (
@@ -68,7 +99,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const normalizedPath = pathname.toLowerCase();
   const rule = redirects.find((r) => {
     if (!r.sourceUrl) return false;
     const src = r.sourceUrl.trim().toLowerCase();

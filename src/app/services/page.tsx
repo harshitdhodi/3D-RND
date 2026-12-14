@@ -188,14 +188,14 @@ export default function ServicesPage() {
                     {sectionHeading.badge || "SERVICES HERO // INTEGRATED CAPABILITIES MATRIX"}
                   </span>
                 </div>
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-[family-name:var(--font-syne)] font-bold tracking-tight uppercase leading-[1.02] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+                <h2 className="text-3xl sm:text-5xl lg:text-6xl font-[family-name:var(--font-syne)] font-bold tracking-tight uppercase leading-[1.02] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
                   {titleParts.main}{" "}
                   {titleParts.highlight && (
                     <span className="text-[#FFD400] drop-shadow-[0_0_35px_rgba(255,212,0,0.45)]">
                       {titleParts.highlight}
                     </span>
                   )}
-                </h1>
+                </h2>
                 <p className="text-sm sm:text-base font-normal max-w-2xl mt-4 leading-relaxed text-neutral-300">
                   {sectionHeading.tagline ||
                     sectionHeading.subtitle ||

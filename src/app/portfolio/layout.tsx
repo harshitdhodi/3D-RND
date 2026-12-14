@@ -4,16 +4,6 @@ export const metadata: Metadata = {
   title: "Portfolio | RND Technosoft — Digital Projects & Case Studies",
   description:
     "Explore RND Technosoft's portfolio of web development, mobile applications, digital marketing, branding, graphic design, videography and photography projects delivered for clients across multiple industries.",
-  keywords: [
-    "RND Technosoft portfolio",
-    "web development projects",
-    "mobile app projects",
-    "digital marketing campaigns",
-    "branding projects",
-    "videography portfolio",
-    "photography portfolio",
-    "digital agency work",
-  ],
   alternates: {
     canonical: "/portfolio",
   },

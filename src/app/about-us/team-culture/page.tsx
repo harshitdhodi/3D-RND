@@ -199,9 +199,9 @@ export default async function TeamCulturePage() {
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>FOUNDER &amp; CHIEF EXECUTIVE OFFICER</span>
                     </div>
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-syne)] font-bold text-white uppercase tracking-tight">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-syne)] font-bold text-white uppercase tracking-tight">
                       SIDDHARTH RAO
-                    </h1>
+                    </h2>
                     <p className="text-xs font-mono text-neutral-400 uppercase tracking-widest">
                       Founder &amp; Managing Director • Digital Product Architect
                     </p>

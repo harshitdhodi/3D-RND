@@ -5,6 +5,7 @@ import { getPortfolioCategories } from "@/lib/getPortfolioData";
 import { getSectionHeading } from "@/lib/getSectionHeading";
 import CategoryPageClient from "@/components/CategoryPageClient";
 import { categoryPagesData } from "@/data/categoryPagesData";
+import { getCanonicalUrl, normalizeMetadataText } from "@/lib/siteUrl";
 
 // Enable dynamic rendering so all categories from CMS are rendered live
 export const dynamic = 'force-dynamic';
@@ -38,14 +39,13 @@ export async function generateMetadata({
     };
   }
 
-  const title = data.meta_title || `${data.hero_title} ${data.hero_highlight} | ${data.breadcrumb}`;
-  const description = data.meta_description || data.hero_desc;
-  const pageUrl = `https://rndtechnosoft.com/${category}`;
+  const title = normalizeMetadataText(data.meta_title || `${data.hero_title} ${data.hero_highlight} | ${data.breadcrumb}`);
+  const description = normalizeMetadataText(data.meta_description || data.hero_desc);
+  const pageUrl = getCanonicalUrl(`/${category}`);
 
   return {
     title,
     description,
-    keywords: [data.breadcrumb, category, "RND Technosoft"],
     alternates: {
       canonical: pageUrl,
     },

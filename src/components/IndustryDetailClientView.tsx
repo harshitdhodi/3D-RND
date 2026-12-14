@@ -193,6 +193,7 @@ export default function IndustryDetailClientView({
             {/* Page Banner with Typewriter Title, Slow Zoom & Parallax */}
             <PageBanner
                 title={industry.title}
+                titleAs="div"
                 breadcrumbs={[
                     { label: "INDUSTRIES", href: "/industries" },
                     { label: industry.title.toUpperCase(), href: `/industries/${industry.slug}` },

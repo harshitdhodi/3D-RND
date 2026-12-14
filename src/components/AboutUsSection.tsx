@@ -215,13 +215,14 @@ export default function AboutUsSection({ initialData = DEFAULT_ABOUT_DATA }: Abo
           <h2
             ref={headlineRef}
             data-no-gsap
+            aria-label={`${about.headline_line_1} ${about.headline_line_2} ${about.headline_line_3}`}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[50px] font-light text-white tracking-tight leading-[1.15] font-[family-name:var(--font-archia)] max-w-5xl"
           >
             <span className="block mb-1 sm:mb-2">
               <WaveText text={about.headline_line_1} delayOffset={0} />
             </span>
             <span className="block">
-              <WaveText text={about.headline_line_2} className="mr-3 sm:mr-4" delayOffset={12} />
+              <WaveText text={about.headline_line_2} delayOffset={12} />{" "}
               <WaveText text={about.headline_line_3} delayOffset={27} />
             </span>
           </h2>

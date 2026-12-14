@@ -22,7 +22,7 @@ export default function WaveText({
   const containerRef = useRef<HTMLSpanElement>(null);
 
   // Split text into words to preserve standard browser word wrapping
-  const words = useMemo(() => (text || "").split(" "), [text]);
+  const words = useMemo(() => text.trim().split(/\s+/).filter(Boolean), [text]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -82,19 +82,19 @@ export default function WaveText({
   return (
     <span ref={containerRef} className={`inline-block ${className}`}>
       {words.map((word, wordIdx) => (
-        <span
-          key={`w-${wordIdx}`}
-          className="inline-block whitespace-nowrap mr-[0.28em]"
-        >
-          {word.split("").map((char, charIdx) => (
-            <span
-              key={`c-${wordIdx}-${charIdx}`}
-              className="wave-char-span inline-block will-change-transform"
-            >
-              {char}
-            </span>
-          ))}
-        </span>
+        <React.Fragment key={`w-${wordIdx}`}>
+          {wordIdx > 0 && " "}
+          <span className="inline-block whitespace-nowrap">
+            {word.split("").map((char, charIdx) => (
+              <span
+                key={`c-${wordIdx}-${charIdx}`}
+                className="wave-char-span inline-block will-change-transform"
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+        </React.Fragment>
       ))}
     </span>
   );

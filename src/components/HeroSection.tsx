@@ -179,10 +179,14 @@ export default function HeroSection({ initialData = DEFAULT_HERO_DATA }: HeroSec
               )}
 
               {/* Middle: Grand Split Title - Positioned on left side of astronaut & right side of laptop */}
-              <div className="flex items-center justify-between w-full my-auto pointer-events-none translate-y-0 sm:translate-y-[142%] md:translate-y-[148%] lg:translate-y-[155%] xl:translate-y-[170%] px-2 sm:px-3 md:px-4">
-                <div className="flex items-center justify-start z-10">
-                  <h1
-                    data-no-gsap
+              <h1
+                data-no-gsap
+                aria-label={`${hero.title_line_1 || "DIGITAL"} ${hero.title_line_2 || "AGENCY"}`}
+                className="flex items-center justify-between w-full my-auto pointer-events-none translate-y-0 sm:translate-y-[142%] md:translate-y-[148%] lg:translate-y-[155%] xl:translate-y-[170%] px-2 sm:px-3 md:px-4"
+              >
+                <span className="flex items-center justify-start z-10">
+                  <span
+                    aria-hidden="true"
                     style={{
                       color: accentColor,
                       textShadow:
@@ -191,11 +195,11 @@ export default function HeroSection({ initialData = DEFAULT_HERO_DATA }: HeroSec
                     className="text-[1.4rem] sm:text-[5.8vw] md:text-[4.8vw] lg:text-[62px] xl:text-[6rem] 2xl:text-[90px] font-[family-name:var(--font-syne)] font-bold tracking-tight leading-none uppercase select-none drop-shadow-[0_15px_40px_rgba(0,0,0,0.9)] whitespace-nowrap"
                   >
                     {hero.title_line_1 || "DIGITAL"}
-                  </h1>
-                </div>
-                <div className="flex items-center justify-end z-10">
-                  <h1
-                    data-no-gsap
+                  </span>
+                </span>
+                <span className="flex items-center justify-end z-10">
+                  <span
+                    aria-hidden="true"
                     style={{
                       color: accentColor,
                       textShadow:
@@ -204,9 +208,9 @@ export default function HeroSection({ initialData = DEFAULT_HERO_DATA }: HeroSec
                     className="text-[1.4rem] sm:text-[5.8vw] md:text-[4.8vw] lg:text-[62px] xl:text-[6rem] 2xl:text-[90px] font-[family-name:var(--font-syne)] font-bold tracking-tight leading-none uppercase select-none drop-shadow-[0_15px_40px_rgba(0,0,0,0.9)] whitespace-nowrap text-right"
                   >
                     {hero.title_line_2 || "AGENCY"}
-                  </h1>
-                </div>
-              </div>
+                  </span>
+                </span>
+              </h1>
             </div>
 
             {/* SCROLL HINT (Only visible at initial top state, fades immediately on scroll) */}

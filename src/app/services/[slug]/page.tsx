@@ -52,13 +52,6 @@ export async function generateMetadata({
   return {
     title,
     description,
-    keywords: [
-      service?.title,
-      service?.category,
-      "RND Technosoft",
-      "digital services",
-      service?.badge,
-    ].filter(Boolean) as string[],
     openGraph: {
       title,
       description,

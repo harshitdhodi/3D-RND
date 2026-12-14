@@ -35,6 +35,7 @@ export interface PageBannerProps {
   imgtitle?: string;
   altname?: string;
   sectionName?: string;
+  titleAs?: "h1" | "h2" | "div";
 }
 
 // Well-known section route mappings for automatic breadcrumb linking
@@ -71,6 +72,7 @@ export default function PageBanner({
   imgtitle,
   altname,
   sectionName,
+  titleAs = "h1",
 }: PageBannerProps) {
   const pathname = usePathname();
   const [dynamicBanner, setDynamicBanner] = useState<PageBannerItem | null>(null);
@@ -97,6 +99,7 @@ export default function PageBanner({
   const effectiveBreadcrumb = dynamicBanner?.breadcrumb || breadcrumb;
   const effectiveImgTitle = dynamicBanner?.imgtitle || imgtitle;
   const effectiveAltName = dynamicBanner?.altname || altname;
+  const TitleTag = titleAs;
 
   let firstLine = "";
   let secondLine = "";
@@ -402,7 +405,7 @@ export default function PageBanner({
         <div className="flex flex-col drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
           {firstLine ? (
             <>
-              <h1 className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}>
+              <TitleTag className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}>
                 {firstLine.split("").map((char, idx) => (
                   <span
                     key={idx}
@@ -411,7 +414,7 @@ export default function PageBanner({
                     {char === " " ? "\u00A0" : char}
                   </span>
                 ))}
-              </h1>
+              </TitleTag>
               <div className="flex items-center gap-1.5 sm:gap-4 mt-1 sm:mt-3">
                 <span className="banner-line-anim w-5 sm:w-12 md:w-16 h-[2px] sm:h-[2.5px] bg-[#FFD400] block shrink-0 shadow-[0_0_14px_rgba(255,212,0,0.9)]" />
                 <div className="flex items-center">
@@ -433,7 +436,7 @@ export default function PageBanner({
             <div className="flex items-center gap-1.5 sm:gap-4">
               <span className="banner-line-anim w-5 sm:w-12 md:w-16 h-[2px] sm:h-[2.5px] bg-[#FFD400] block shrink-0 shadow-[0_0_14px_rgba(255,212,0,0.9)]" />
               <div className="flex items-center">
-                <h1 className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}>
+                <TitleTag className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}>
                   {secondLine.split("").map((char, idx) => (
                     <span
                       key={idx}
@@ -442,7 +445,7 @@ export default function PageBanner({
                       {char === " " ? "\u00A0" : char}
                     </span>
                   ))}
-                </h1>
+                </TitleTag>
                 <span className="typewriter-caret inline-block w-[2.5px] sm:w-[4px] md:w-[6px] h-[0.7em] sm:h-[0.75em] bg-[#FFD400] ml-1 sm:ml-2 align-middle shadow-[0_0_12px_rgba(255,212,0,0.95)]" />
               </div>
             </div>

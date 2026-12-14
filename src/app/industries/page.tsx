@@ -366,9 +366,9 @@ export default function IndustriesIndexPage() {
                                     <Sparkles className="w-3.5 h-3.5" />
                                     <span>{heroData?.tagline || DEFAULT_INDUSTRY_HERO.tagline}</span>
                                 </div>
-                                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-syne)] font-bold text-white uppercase tracking-tight leading-tight">
+                                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-syne)] font-bold text-white uppercase tracking-tight leading-tight">
                                     {renderHighlightedHeading(heroData?.heading || DEFAULT_INDUSTRY_HERO.heading)}
-                                </h1>
+                                </h2>
                                 <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed whitespace-pre-line">
                                     {heroData?.description || DEFAULT_INDUSTRY_HERO.description}
                                 </p>

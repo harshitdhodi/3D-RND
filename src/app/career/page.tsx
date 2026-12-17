@@ -43,16 +43,6 @@ import WaveText from "@/components/WaveText";
 import { getJobDescriptions, JobDescription, submitCareerInquiry, getCareerHeroData, CareerHeroData } from "@/lib/getCareerData";
 import { getPageComponents, PageComponent, DEFAULT_PAGE_COMPONENTS, isSectionActive, getSectionStyle } from "@/lib/getPageComponents";
 
-const defaultServiceCategories = [
-    "All Roles",
-    "Spatial 3D & E-Commerce",
-    "Web & Cloud",
-    "Mobile Engineering",
-    "AI & Data",
-    "Technical SEO & Growth",
-    "UI/UX & Spatial Design",
-];
-
 export default function CareerPage() {
     const pageRef = useRef<HTMLDivElement>(null);
     const formSectionRef = useRef<HTMLDivElement>(null);
@@ -180,10 +170,7 @@ export default function CareerPage() {
                     .filter(Boolean)
             )
         );
-        if (unique.length > 0) {
-            return ["All Roles", ...unique];
-        }
-        return defaultServiceCategories;
+        return unique.length > 0 ? ["All Roles", ...unique] : ["All Roles"];
     }, [careerRoles]);
 
     // Filtered job list with robust null-checks
@@ -363,6 +350,24 @@ export default function CareerPage() {
             ========================================================================= */}
                 {isSectionActive(pageComponents, "philosophy_hero") && (
                 <section className="max-w-7xl mx-auto px-6 md:px-12 pt-8 sm:pt-12 pb-8" style={getSectionStyle(pageComponents, "philosophy_hero")}>
+                    {loading ? (
+                        <div className="p-8 sm:p-12 bg-gradient-to-r from-[#0c0e14] via-[#121520] to-[#0c0e14] border border-white/10 shadow-2xl animate-pulse space-y-6">
+                            <div className="max-w-3xl space-y-4">
+                                <div className="h-6 w-52 rounded-full bg-white/10" />
+                                <div className="h-10 sm:h-12 w-4/5 bg-white/10" />
+                                <div className="h-4 w-full bg-white/5" />
+                                <div className="h-4 w-3/4 bg-white/5" />
+                            </div>
+                            <div className="pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                {[1, 2, 3, 4].map((i) => (
+                                    <div key={i} className="p-3 bg-white/[0.02] border border-white/10 space-y-2">
+                                        <div className="h-3 w-20 bg-white/10" />
+                                        <div className="h-6 w-24 bg-white/10" />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ) : (
                     <div className="p-8 sm:p-12 bg-gradient-to-r from-[#0c0e14] via-[#121520] to-[#0c0e14] border border-white/10 shadow-2xl relative overflow-hidden">
                         <div className="relative z-10 max-w-3xl space-y-4">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFD400]/10 border border-[#FFD400]/30 text-[#FFD400] text-xs font-mono font-medium tracking-[0.25em] uppercase">
@@ -382,7 +387,7 @@ export default function CareerPage() {
                             {(heroData?.counter && heroData.counter.length > 0
                                 ? heroData.counter
                                 : [
-                                    { heading: "Active Openings", sub_heading: `${careerRoles.length || 5} Positions` },
+                                    { heading: "Active Openings", sub_heading: `${careerRoles.length} Positions` },
                                     { heading: "Work Modality", sub_heading: "Remote & Hybrid" },
                                     { heading: "Exploratory R&D", sub_heading: "20% Lab Time" },
                                     { heading: "Application SLA", sub_heading: "48-Hr Review" },
@@ -397,6 +402,7 @@ export default function CareerPage() {
                             ))}
                         </div>
                     </div>
+                    )}
                 </section>
                 )}
 
@@ -409,23 +415,29 @@ export default function CareerPage() {
 
                         {/* Service Typology Filters */}
                         <div className="flex flex-wrap gap-2">
-                            {categories.map((cat) => {
-                                const isSelected = activeCategory === cat;
-                                return (
-                                    <button
-                                        key={cat}
-                                        type="button"
-                                        onClick={() => setActiveCategory(cat)}
-                                        className={`career-filter-btn px-4 py-2 text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer rounded-none border ${isSelected
-                                                ? "bg-[#FFD400] text-black border-[#FFD400] font-bold shadow-[0_0_20px_rgba(255,212,0,0.3)]"
-                                                : "bg-[#0c0e14] text-neutral-300 border-white/10 hover:border-[#FFD400] hover:text-[#FFD400]"
-                                            }`}
-                                    >
-                                        <span>{cat}</span>
-                                        <span className="ml-1 opacity-75">+</span>
-                                    </button>
-                                );
-                            })}
+                            {loading ? (
+                                [1, 2, 3, 4].map((i) => (
+                                    <div key={i} className="h-9 w-28 bg-white/10 border border-white/10 animate-pulse" />
+                                ))
+                            ) : (
+                                categories.map((cat) => {
+                                    const isSelected = activeCategory === cat;
+                                    return (
+                                        <button
+                                            key={cat}
+                                            type="button"
+                                            onClick={() => setActiveCategory(cat)}
+                                            className={`career-filter-btn px-4 py-2 text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer rounded-none border ${isSelected
+                                                    ? "bg-[#FFD400] text-black border-[#FFD400] font-bold shadow-[0_0_20px_rgba(255,212,0,0.3)]"
+                                                    : "bg-[#0c0e14] text-neutral-300 border-white/10 hover:border-[#FFD400] hover:text-[#FFD400]"
+                                                }`}
+                                        >
+                                            <span>{cat}</span>
+                                            <span className="ml-1 opacity-75">+</span>
+                                        </button>
+                                    );
+                                })
+                            )}
                         </div>
 
                         {/* Keyword Search */}
@@ -449,21 +461,33 @@ export default function CareerPage() {
                 {isSectionActive(pageComponents, "jobs_listing") && (
                 <section className="career-jobs-grid max-w-7xl mx-auto px-6 md:px-12 py-12" style={getSectionStyle(pageComponents, "jobs_listing")}>
                     {loading ? (
-                        <div className="space-y-6">
+                        <div className="space-y-8">
                             {[1, 2, 3].map((i) => (
-                                <div key={i} className="min-h-[300px] bg-[#0c0e14] border border-white/10 p-8 flex flex-col justify-center space-y-4 animate-pulse">
-                                    <div className="flex gap-2">
-                                        <div className="h-5 w-24 bg-white/10" />
-                                        <div className="h-5 w-20 bg-white/10" />
-                                        <div className="h-5 w-16 bg-white/10" />
-                                    </div>
-                                    <div className="h-8 w-2/3 bg-white/10" />
-                                    <div className="h-4 w-full bg-white/5" />
-                                    <div className="h-4 w-4/5 bg-white/5" />
-                                    <div className="flex gap-2 pt-2">
-                                        <div className="h-6 w-16 bg-white/5" />
-                                        <div className="h-6 w-16 bg-white/5" />
-                                        <div className="h-6 w-16 bg-white/5" />
+                                <div key={i} className="bg-[#0c0e14] border border-white/10 overflow-hidden animate-pulse">
+                                    <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[340px]">
+                                        <div className="lg:col-span-5 h-[280px] sm:h-[340px] lg:h-auto bg-white/[0.04] border-b lg:border-b-0 lg:border-r border-white/10" />
+                                        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-between space-y-5">
+                                            <div className="space-y-4">
+                                                <div className="flex flex-wrap gap-2">
+                                                    <div className="h-5 w-28 bg-white/10" />
+                                                    <div className="h-5 w-24 bg-white/10" />
+                                                    <div className="h-5 w-20 bg-white/10" />
+                                                    <div className="h-5 w-20 bg-white/10" />
+                                                </div>
+                                                <div className="h-8 w-2/3 bg-white/10" />
+                                                <div className="h-4 w-full bg-white/5" />
+                                                <div className="h-4 w-4/5 bg-white/5" />
+                                                <div className="flex gap-2 pt-2">
+                                                    <div className="h-6 w-16 bg-white/5" />
+                                                    <div className="h-6 w-16 bg-white/5" />
+                                                    <div className="h-6 w-16 bg-white/5" />
+                                                </div>
+                                            </div>
+                                            <div className="flex gap-3 pt-4 border-t border-white/10">
+                                                <div className="h-10 w-32 bg-white/10" />
+                                                <div className="h-10 w-32 bg-white/5" />
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             ))}

@@ -19,9 +19,13 @@ import {
   Plane,
   Factory,
   Landmark,
+  FlaskConical,
+  Sprout,
 } from "lucide-react";
 import CyberButton from "@/components/CyberButton";
 import ServicesMegaMenu, { SERVICE_MEGA_CATEGORIES } from "@/components/ServicesMegaMenu";
+import { getIndustries } from "@/lib/getIndustriesData";
+import { getFooterInfo, DEFAULT_FOOTER_INFO } from "@/lib/getFooterInfo";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -76,7 +80,7 @@ export default function Navbar() {
     }, 200);
   };
 
-  const industryDropdownItems = [
+  const defaultIndustryDropdownItems = [
     {
       num: "01",
       title: "Manufacturing & Industrial",
@@ -100,7 +104,7 @@ export default function Navbar() {
     },
     {
       num: "04",
-      title: "Retail & E-commerce",
+      title: "Retail & E-Commerce",
       category: "Digital Commerce",
       href: "/industries/retail-ecommerce",
       icon: ShoppingBag,
@@ -118,8 +122,86 @@ export default function Navbar() {
       category: "Education & Learning",
       href: "/industries/education",
       icon: GraduationCap,
-    }
+    },
+    {
+      num: "07",
+      title: "Real Estate & Construction",
+      category: "Property & Infrastructure",
+      href: "/industries/real-estate",
+      icon: Building2,
+    },
+    {
+      num: "08",
+      title: "Startups & Professional Services",
+      category: "Growth & SaaS",
+      href: "/industries/startups-professional-services",
+      icon: Rocket,
+    },
+    {
+      num: "09",
+      title: "Travel & Tourism",
+      category: "Travel & Hospitality Tech",
+      href: "/industries/travel-tourism",
+      icon: Plane,
+    },
+    {
+      num: "10",
+      title: "Finance & FinTech",
+      category: "Financial Technology",
+      href: "/industries/finance-fintech",
+      icon: Landmark,
+    },
+    {
+      num: "11",
+      title: "Pharmaceuticals & Life Sciences",
+      category: "Life Sciences & Pharma",
+      href: "/industries/pharmaceuticals-life-sciences",
+      icon: FlaskConical,
+    },
+    {
+      num: "12",
+      title: "Agriculture & Agritech",
+      category: "Smart Agriculture",
+      href: "/industries/agriculture-agritech",
+      icon: Sprout,
+    },
   ];
+
+  const [industryDropdownItems, setIndustryDropdownItems] = useState(defaultIndustryDropdownItems);
+  const [logoSrc, setLogoSrc] = useState<string>(DEFAULT_FOOTER_INFO.logo || "/logo.svg");
+
+  useEffect(() => {
+    getFooterInfo().then((info) => {
+      if (info.logo) setLogoSrc(info.logo);
+    }).catch(() => {});
+    const SLUG_ICON_MAP: Record<string, any> = {
+      "manufacturing": Factory,
+      "healthcare": HeartPulse,
+      "food-fmcg": UtensilsCrossed,
+      "retail-ecommerce": ShoppingBag,
+      "hospitality": Hotel,
+      "education": GraduationCap,
+      "real-estate": Building2,
+      "startups-professional-services": Rocket,
+      "travel-tourism": Plane,
+      "finance-fintech": Landmark,
+      "pharmaceuticals-life-sciences": FlaskConical,
+      "agriculture-agritech": Sprout,
+    };
+    getIndustries().then((list) => {
+      if (Array.isArray(list) && list.length > 0) {
+        setIndustryDropdownItems(
+          list.map((ind, idx) => ({
+            num: ind.number || String(idx + 1).padStart(2, "0"),
+            title: ind.title,
+            category: ind.category || "Industry Solutions",
+            href: `/industries/${ind.slug}`,
+            icon: SLUG_ICON_MAP[ind.slug] || Factory,
+          }))
+        );
+      }
+    }).catch(() => {});
+  }, []);
 
   const navLinks = [
     { name: "Our Universe", href: "/about-us" },
@@ -133,17 +215,20 @@ export default function Navbar() {
   return (
     <header
       id="navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out px-3 sm:px-6 md:px-8 lg:px-12 w-full max-w-full ${isSticky
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out px-3 sm:px-6 md:px-8 lg:px-12 w-full max-w-full ${
+        isSticky
           ? "bg-[#06080e]/95 backdrop-blur-2xl border-b border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.85)] py-2.5 sm:py-3"
+          : pathname !== "/"
+          ? "max-md:bg-[#06080e]/98 max-md:backdrop-blur-xl max-md:border-b max-md:border-white/10 bg-transparent border-b border-transparent shadow-none py-3.5 sm:py-5"
           : "bg-transparent border-b border-transparent shadow-none py-3.5 sm:py-5"
-        }`}
+      }`}
     >
       <div className="w-full max-w-7xl mx-auto flex items-center justify-between relative">
         {/* Brand Logo in crisp white pill capsule */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
           <div className="pr-2 sm:pr-3 rounded-xl transition-all flex items-center">
             <img
-              src="/logo.svg"
+              src={logoSrc}
               alt="RND Technosoft Logo"
               className="h-8 sm:h-11 md:h-12 lg:h-14 xl:h-16 w-auto object-contain transition-transform group-hover:scale-[1.03]"
             />

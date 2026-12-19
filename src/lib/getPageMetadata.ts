@@ -1,3 +1,5 @@
+import { getCanonicalUrl, normalizeMetadataText } from "./siteUrl";
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3058";
 
 export interface PageMetadata {
@@ -34,7 +36,7 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
       "technology solutions",
       "creative agency",
     ],
-    canonical_link: "https://rndtechnosoft.com",
+    canonical_link: getCanonicalUrl("/"),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: "RND Technosoft | Digital Solutions, Technology & Creative Agency",
     og_description: "RND Technosoft is a full-service digital agency providing web development, custom software, digital marketing, branding, and media production services for businesses worldwide.",
@@ -54,7 +56,7 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
       "our team",
       "company profile",
     ],
-    canonical_link: "https://rndtechnosoft.com/about-us",
+    canonical_link: getCanonicalUrl("/about-us"),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: "About Us | RND Technosoft",
     og_description: "Learn about RND Technosoft's journey, team, and commitment to delivering exceptional digital solutions.",
@@ -64,8 +66,8 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
   contact: {
     page_key: "contact",
     page_name: "Contact Us",
-    meta_title: "Contact Us | RND Technosoft - Start Your Project",
-    meta_description: "Get in touch with RND Technosoft for your digital project needs. We provide web development, software solutions, digital marketing, branding, and media production services.",
+    meta_title: "Contact RND Technosoft | IT & Digital Agency in Vapi, Gujarat",
+    meta_description: "Contact RND Technosoft in Vapi, Gujarat to discuss web development, software, digital marketing, branding, and media production for your business.",
     meta_keywords: [
       "contact RND Technosoft",
       "get in touch",
@@ -73,7 +75,7 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
       "digital services",
       "consultation",
     ],
-    canonical_link: "https://rndtechnosoft.com/contact-us",
+    canonical_link: getCanonicalUrl("/contact-us"),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: "Contact Us | RND Technosoft",
     og_description: "Get in touch with RND Technosoft for your digital project needs.",
@@ -94,7 +96,7 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
       "education technology",
       "hospitality solutions",
     ],
-    canonical_link: "https://rndtechnosoft.com/industries",
+    canonical_link: getCanonicalUrl("/industries"),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: "Industries We Serve | RND Technosoft",
     og_description: "Explore the industries RND Technosoft serves with sector-specific digital solutions.",
@@ -115,7 +117,7 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
       "SEO services",
       "technology solutions",
     ],
-    canonical_link: "https://rndtechnosoft.com/services",
+    canonical_link: getCanonicalUrl("/services"),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: "Our Services | RND Technosoft",
     og_description: "Discover RND Technosoft's comprehensive services for your business growth.",
@@ -135,7 +137,7 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
       "work examples",
       "client projects",
     ],
-    canonical_link: "https://rndtechnosoft.com/portfolio",
+    canonical_link: getCanonicalUrl("/portfolio"),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: "Our Portfolio | RND Technosoft",
     og_description: "Explore RND Technosoft's portfolio of successful digital solutions.",
@@ -154,7 +156,7 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
       "creative trends",
       "industry news",
     ],
-    canonical_link: "https://rndtechnosoft.com/blogs",
+    canonical_link: getCanonicalUrl("/blogs"),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: "Blog & Insights | RND Technosoft",
     og_description: "Stay updated with the latest technology trends and digital insights.",
@@ -175,7 +177,7 @@ export const DEFAULT_PAGE_METADATA: Record<string, PageMetadata> = {
       "designer jobs",
       "marketing jobs",
     ],
-    canonical_link: "https://rndtechnosoft.com/career",
+    canonical_link: getCanonicalUrl("/career"),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: "Careers | RND Technosoft",
     og_description: "Explore career opportunities at RND Technosoft and join our team.",
@@ -211,28 +213,41 @@ export async function getPageMetadata(pageKey: string): Promise<PageMetadata> {
     }
 
     const doc = list[0];
+    const defaultMetadata = DEFAULT_PAGE_METADATA[pageKey] || getDefaultMetadata(pageKey);
+
     return {
       id: doc.id || doc._id?.toString(),
       page_key: doc.page_key || pageKey,
       page_name: doc.page_name || pageKey,
-      meta_title: doc.meta_title || "",
-      meta_description: doc.meta_description || "",
+      meta_title: doc.meta_title || defaultMetadata.meta_title,
+      meta_description: doc.meta_description || defaultMetadata.meta_description,
       meta_keywords: Array.isArray(doc.meta_keywords) ? doc.meta_keywords : [],
-      canonical_link: doc.canonical_link || "",
-      og_image: doc.og_image || "",
-      og_title: doc.og_title || doc.meta_title,
-      og_description: doc.og_description || doc.meta_description,
+      canonical_link:
+        pageKey === "contact"
+          ? defaultMetadata.canonical_link
+          : doc.canonical_link || defaultMetadata.canonical_link,
+      og_image: doc.og_image || defaultMetadata.og_image,
+      og_title: doc.og_title || doc.meta_title || defaultMetadata.og_title,
+      og_description: doc.og_description || doc.meta_description || defaultMetadata.og_description,
       twitter_card: doc.twitter_card || "summary_large_image",
       robots: doc.robots || "index, follow",
       status: doc.status,
       created_at: doc.created_at,
       updated_at: doc.updated_at,
     };
-  } catch (err: any) {
-    if (err?.digest === "DYNAMIC_SERVER_USAGE") {
+  } catch (err: unknown) {
+    if (
+      typeof err === "object" &&
+      err !== null &&
+      "digest" in err &&
+      err.digest === "DYNAMIC_SERVER_USAGE"
+    ) {
       throw err;
     }
-    console.warn(`Error fetching page metadata for ${pageKey}:`, err?.message || err);
+    console.warn(
+      `Error fetching page metadata for ${pageKey}:`,
+      err instanceof Error ? err.message : String(err),
+    );
     return DEFAULT_PAGE_METADATA[pageKey] || getDefaultMetadata(pageKey);
   }
 }
@@ -242,15 +257,13 @@ export async function getPageMetadata(pageKey: string): Promise<PageMetadata> {
  */
 function getDefaultMetadata(pageKey: string): PageMetadata {
   const siteName = "RND Technosoft";
-  const baseUrl = "https://rndtechnosoft.com";
-
   return {
     page_key: pageKey,
     page_name: pageKey.charAt(0).toUpperCase() + pageKey.slice(1),
     meta_title: `${pageKey.charAt(0).toUpperCase() + pageKey.slice(1)} | ${siteName}`,
     meta_description: `Discover ${siteName}'s ${pageKey} page. We provide comprehensive digital solutions including web development, software, marketing, and creative services.`,
     meta_keywords: [pageKey, siteName, "digital solutions", "technology"],
-    canonical_link: `${baseUrl}/${pageKey}`,
+    canonical_link: getCanonicalUrl(`/${pageKey}`),
     og_image: "/images/nebula_cloud_os_3d.jpg",
     og_title: `${pageKey.charAt(0).toUpperCase() + pageKey.slice(1)} | ${siteName}`,
     og_description: `Discover ${siteName}'s ${pageKey} page.`,
@@ -264,15 +277,14 @@ function getDefaultMetadata(pageKey: string): PageMetadata {
  */
 export function toNextJsMetadata(metadata: PageMetadata) {
   return {
-    title: metadata.meta_title,
-    description: metadata.meta_description,
-    keywords: metadata.meta_keywords,
+    title: normalizeMetadataText(metadata.meta_title),
+    description: normalizeMetadataText(metadata.meta_description),
     alternates: {
       canonical: metadata.canonical_link,
     },
     openGraph: {
-      title: metadata.og_title || metadata.meta_title,
-      description: metadata.og_description || metadata.meta_description,
+      title: normalizeMetadataText(metadata.og_title || metadata.meta_title),
+      description: normalizeMetadataText(metadata.og_description || metadata.meta_description),
       url: metadata.canonical_link,
       siteName: "RND Technosoft",
       type: "website",
@@ -289,8 +301,8 @@ export function toNextJsMetadata(metadata: PageMetadata) {
     },
     twitter: {
       card: metadata.twitter_card || "summary_large_image",
-      title: metadata.og_title || metadata.meta_title,
-      description: metadata.og_description || metadata.meta_description,
+      title: normalizeMetadataText(metadata.og_title || metadata.meta_title),
+      description: normalizeMetadataText(metadata.og_description || metadata.meta_description),
       images: metadata.og_image ? [metadata.og_image] : [],
     },
     robots: metadata.robots || "index, follow",

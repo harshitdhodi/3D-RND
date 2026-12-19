@@ -81,12 +81,12 @@
     "afterFiles": [
       {
         "source": "/uploads/:path*",
-        "destination": "http://localhost:3058/uploads/:path*",
+        "destination": "https://www.admin.rndtechnosoft.com/uploads/:path*",
         "regex": "^/uploads(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
       },
       {
         "source": "/api/upload",
-        "destination": "http://localhost:3058/api/upload",
+        "destination": "https://www.admin.rndtechnosoft.com/api/upload",
         "regex": "^/api/upload(?:/)?$"
       }
     ],

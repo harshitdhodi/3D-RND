@@ -88,9 +88,9 @@ function ThankYouContent() {
 
               {/* Title & Description */}
               <div className="space-y-3">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-syne)] font-bold uppercase tracking-tight text-white leading-tight">
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-[family-name:var(--font-syne)] font-bold uppercase tracking-tight text-white leading-tight">
                   {config.highlight}
-                </h1>
+                </h2>
                 <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl mx-auto">
                   {config.description}
                 </p>

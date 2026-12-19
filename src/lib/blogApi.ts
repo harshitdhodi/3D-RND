@@ -6,6 +6,7 @@
 
 import { BlogDetail } from "@/data/blogsData";
 import { calculateReadTime } from "./readTime";
+import { getCanonicalUrl } from "./siteUrl";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3058";
 const COLLECTION_ID = process.env.NEXT_PUBLIC_BLOG_COLLECTION_ID || "6ae81e500e8e4d4d432535a0";
@@ -42,7 +43,7 @@ function transformBlogData(backendBlog: any): BlogDetail {
     content: rawContent,
     meta_title: backendBlog.meta_title || backendBlog.metaTitle || `${backendBlog.title || ""} | RND Technosoft Insights`,
     meta_description: backendBlog.meta_description || backendBlog.metaDescription || backendBlog.tagline || "",
-    canonical: backendBlog.canonical || backendBlog.canonical_url || `https://rndtechnosoft.com/insights/${backendBlog.slug || backendBlog.id || ""}`,
+    canonical: getCanonicalUrl(`/insights/${backendBlog.slug || backendBlog.id || ""}`),
     schema: backendBlog.schema || backendBlog.schema_markup || "",
     meta_keywords: backendBlog.meta_keywords || backendBlog.metaKeywords || "",
     overview: parseHtmlToArray(backendBlog.overview) || [],

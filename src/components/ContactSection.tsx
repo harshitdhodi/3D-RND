@@ -354,9 +354,9 @@ export default function ContactSection() {
                             </div>
 
                             {/* Title */}
-                            <h1 className="anim-title text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] font-[family-name:var(--font-syne)] mb-5">
+                            <h2 className="anim-title text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] font-[family-name:var(--font-syne)] mb-5">
                                 {contactInfo.heading || "We're Here to Help!"}
-                            </h1>
+                            </h2>
 
                             {/* Subtitle */}
                             <p className="anim-subtitle text-neutral-400 text-sm sm:text-base font-light leading-relaxed max-w-xl mb-8">

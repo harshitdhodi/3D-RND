@@ -81,9 +81,9 @@ export default function HeroScrollFrames({
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
 
-    // Full screen width & height with ZERO cropping:
-    // Covers 100% full screen width (no black side bars) AND 100% full height (no top/bottom cropping)
-    const isDesktop = cw >= 768;
+    // Full screen width & height on desktop; full uncropped frame on small/portrait devices:
+    const cssWidth = containerRef.current?.clientWidth || cw;
+    const isDesktop = cssWidth >= 768;
     const aspectDiff = (cw / ch) / (iw / ih);
 
     let renderWidth = cw;
@@ -91,17 +91,23 @@ export default function HeroScrollFrames({
     let offsetX = 0;
     let offsetY = 0;
 
-    if (isDesktop && aspectDiff >= 0.75 && aspectDiff <= 1.4) {
+    if (!isDesktop || cw < ch) {
+      // On small devices / portrait screens, fit the entire video frame with ZERO cropping
+      const ratio = Math.min(cw / iw, ch / ih);
+      renderWidth = Math.round(iw * ratio);
+      renderHeight = Math.round(ih * ratio);
+      offsetX = Math.round((cw - renderWidth) / 2);
+      offsetY = Math.round((ch - renderHeight) / 2);
+    } else if (aspectDiff >= 0.75 && aspectDiff <= 1.4) {
       // Seamlessly stretch to cover 100% full screen width with 10% increased height
       renderWidth = cw;
       renderHeight = Math.round(ch * heightScale);
       offsetX = 0;
       offsetY = Math.round((ch - renderHeight) / 2);
     } else {
-      // For mobile or extreme portrait ratios, cover full viewport edge-to-edge
       const ratio = Math.max(cw / iw, ch / ih);
       renderWidth = Math.round(iw * ratio);
-      renderHeight = Math.round(ih * ratio * (isDesktop ? heightScale : 1.0));
+      renderHeight = Math.round(ih * ratio * heightScale);
       offsetX = Math.round((cw - renderWidth) / 2);
       offsetY = Math.round((ch - renderHeight) / 2);
     }

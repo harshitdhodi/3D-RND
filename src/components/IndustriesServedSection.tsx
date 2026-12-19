@@ -111,7 +111,10 @@ export default function IndustriesServedSection({
 
   const industries = rawList.map((ind) => ({
     ...ind,
-    icon: resolveIcon(ind.iconName, ICON_MAP[ind.iconName] || Factory),
+    icon: resolveIcon(
+      (ind as any).icon_gif && (ind as any).icon_gif.trim() !== "" ? (ind as any).icon_gif : ind.iconName,
+      ICON_MAP[ind.iconName] || Factory
+    ),
   }));
 
   useEffect(() => {
@@ -238,18 +241,17 @@ export default function IndustriesServedSection({
 
       {/* ═══ 1. HEADER (Scrolls naturally up before cards stick) ═══ */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-16 sm:pt-24 md:pt-28 pb-8 sm:pb-14">
-        <div ref={headerRef} className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-3xl lg:max-w-4xl min-w-0">
+        <div ref={headerRef} className="flex flex-col items-center text-center gap-6">
+          <div className="max-w-3xl lg:max-w-4xl min-w-0 mx-auto">
             {heading.badge && (
-              <div className="flex items-center gap-2.5 sm:gap-3 mb-3">
-                <span className="w-6 sm:w-10 h-[2px] bg-[#FFD400] shrink-0" />
+              <div className="flex items-center justify-center mb-3">
                 <span className="text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.25em] text-[#FFD400] font-mono font-semibold break-words">
                   {heading.badge}
                 </span>
               </div>
             )}
 
-            <h2 className="font-[family-name:var(--font-syne)] text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white uppercase tracking-tight leading-[1.15] sm:leading-[1.12] mb-3 sm:mb-4">
+            <h2 className="font-[family-name:var(--font-syne)] text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white uppercase tracking-tight leading-[1.15] sm:leading-[1.12] mb-3 sm:mb-4">
               {heading.title}
             </h2>
 
@@ -260,7 +262,7 @@ export default function IndustriesServedSection({
             )}
 
             {heading.tagline && (
-              <p className="text-xs sm:text-base md:text-lg text-neutral-300 leading-relaxed font-light max-w-2xl">
+              <p className="text-xs sm:text-base md:text-lg text-neutral-300 leading-relaxed font-light max-w-2xl mx-auto">
                 {heading.tagline}
               </p>
             )}
@@ -274,7 +276,7 @@ export default function IndustriesServedSection({
         className="relative w-full max-w-full overflow-x-clip h-[240vh] sm:h-[270vh] lg:h-[300vh]"
       >
         <div className="sticky top-[68px] sm:top-[80px] lg:top-[88px] w-full max-w-full h-[calc(100dvh-68px)] sm:h-[calc(100dvh-80px)] lg:h-[calc(100dvh-88px)] flex flex-col justify-between pt-1 pb-3 sm:pt-3 sm:pb-6 overflow-hidden relative z-10">
-          
+
           {/* Subtle Top Status Bar - Responsive & Truncated on Mobile */}
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 shrink-0 flex items-center justify-between gap-3 mb-2 sm:mb-3 min-w-0">
             <div className="flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.1em] sm:tracking-[0.2em] text-neutral-400 min-w-0 truncate">
@@ -290,7 +292,7 @@ export default function IndustriesServedSection({
           </div>
 
           {/* Cards Track (Vertically Centered with Clearance so top/bottom borders are never cropped) */}
-          <div className="w-full max-w-full flex-1 min-w-0 flex items-center overflow-hidden my-auto py-4 sm:py-6 md:py-8">
+          <div className="w-full max-w-full flex-1 min-h-0 min-w-0 flex items-center overflow-hidden my-auto py-2 sm:py-3 md:py-4">
             <div
               ref={trackRef}
               className="flex items-stretch gap-4 sm:gap-6 md:gap-8 lg:gap-10 will-change-transform min-w-max"
@@ -303,19 +305,19 @@ export default function IndustriesServedSection({
                 return (
                   <div
                     key={ind.id}
-                    className={`group shrink-0 w-[290px] xs:w-[320px] sm:w-[360px] md:w-[400px] lg:w-[440px] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300 ${
+                    className={`group shrink-0 w-[290px] xs:w-[320px] sm:w-[360px] md:w-[400px] lg:w-[430px] rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between transition-all duration-300 ${
                       isCurrent
-                        ? "bg-white/[0.08] border-2 border-[#FFD400]/80 shadow-[0_15px_45px_rgba(255,212,0,0.20)]"
+                        ? "bg-white/[0.08] border-2 border-[#FFD400]/80 shadow-[0_12px_35px_rgba(255,212,0,0.18)]"
                         : "bg-white/[0.04] border border-white/[0.12] hover:border-white/30 hover:bg-white/[0.06]"
                     } backdrop-blur-md hover:scale-[1.01]`}
                     style={{
-                      minHeight: "clamp(460px, 60vh, 530px)",
-                      height: "clamp(460px, 60vh, 530px)",
+                      minHeight: "clamp(380px, 56dvh, 470px)",
+                      height: "clamp(380px, 56dvh, 470px)",
                     }}
                   >
                     {/* Top: Title & Metric Badge */}
-                    <div className="shrink-0 mb-3 sm:mb-4">
-                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <div className="shrink-0 mb-2 sm:mb-3">
+                      <div className="flex items-center justify-between gap-2 mb-2">
                         <span className="font-mono text-[10px] sm:text-[11px] tracking-widest text-[#FFD400] font-semibold shrink-0">
                           [{ind.number}]
                         </span>
@@ -328,8 +330,11 @@ export default function IndustriesServedSection({
                       </h3>
                     </div>
 
-                    {/* Center: Animated GIF-Style Icon with Infinite Animated Fill Border */}
-                    <div className="flex-1 flex items-center justify-center py-3 sm:py-4 my-auto">
+                    {/* Center: Direct GIF File (no borders/animations) or Animated Icon Fallback */}
+                    <div className="flex-1 min-h-0 flex items-center justify-center py-1 sm:py-2 my-auto">
+                      {(ind as any).icon_gif && (ind as any).icon_gif.trim() !== "" ? (
+                        <IconComponent className="w-28 h-28 sm:w-32 sm:h-32 lg:w-[137px] lg:h-[137px] object-contain" />
+                      ) : (
                       <div className="relative w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-2xl flex items-center justify-center select-none bg-[#0d0f17]/95 backdrop-blur-md">
                         
                         {/* 1. Infinite Traveling Laser Stroke Dash (SVG Tracer) */}
@@ -395,6 +400,7 @@ export default function IndustriesServedSection({
                           />
                         </div>
                       </div>
+                      )}
                     </div>
 
                     {/* Bottom: Description + Explore Link */}

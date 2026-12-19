@@ -70,6 +70,14 @@ self.__SERVER_FILES_MANIFEST={
           "hostname": "images.unsplash.com"
         },
         {
+          "protocol": "https",
+          "hostname": "www.admin.rndtechnosoft.com"
+        },
+        {
+          "protocol": "https",
+          "hostname": "admin.rndtechnosoft.com"
+        },
+        {
           "protocol": "http",
           "hostname": "localhost"
         },
@@ -359,11 +367,11 @@ self.__SERVER_FILES_MANIFEST={
       "afterFiles": [
         {
           "source": "/uploads/:path*",
-          "destination": "http://localhost:3058/uploads/:path*"
+          "destination": "https://www.admin.rndtechnosoft.com/uploads/:path*"
         },
         {
           "source": "/api/upload",
-          "destination": "http://localhost:3058/api/upload"
+          "destination": "https://www.admin.rndtechnosoft.com/api/upload"
         }
       ],
       "fallback": []

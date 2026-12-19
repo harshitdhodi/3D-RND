@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { getCanonicalUrl } from "@/lib/siteUrl";
 import {
   getPortfolioProjectBySlug,
   getPortfolioProjects,
@@ -38,21 +39,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     project.summary ||
     project.tagline ||
     project.subtitle;
-  const pageUrl = `https://rndtechnosoft.com/portfolio/${slug}/${portfolio_slug}`;
+  const pageUrl = getCanonicalUrl(`/portfolio/${slug}/${portfolio_slug}`);
   const ogImage =
     childPage.banner_image || project.image || "/banner/service.png";
 
   return {
     title,
     description,
-    keywords: [
-      project.title,
-      project.category_title || slug,
-      project.client,
-      "Case Study",
-      "RND Technosoft",
-      ...(project.tech_stack || []),
-    ],
     alternates: {
       canonical: pageUrl,
     },

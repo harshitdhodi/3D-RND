@@ -373,7 +373,8 @@ export default function AboutRocketScrollBanner({
             loop
             muted
             playsInline
-            preload="auto"
+            preload="none"
+            poster="/NewBanner/about.png"
             className="w-full h-full object-cover"
           />
           {/* Subtle Ambient Bottom Gradient for seamless section transition */}

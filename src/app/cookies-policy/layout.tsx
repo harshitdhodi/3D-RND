@@ -4,13 +4,6 @@ export const metadata: Metadata = {
   title: "Cookies Policy | RND Technosoft",
   description:
     "Read the RND Technosoft cookies policy to understand how we use cookies and similar technologies to improve your browsing experience, website performance and security.",
-  keywords: [
-    "RND Technosoft cookies policy",
-    "cookies policy",
-    "website cookies",
-    "cookie usage",
-    "data privacy",
-  ],
   alternates: {
     canonical: "/cookies-policy",
   },

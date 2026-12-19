@@ -19,10 +19,22 @@
       "static/chunks/3899.0c92b3afc5b8dc03.js"
     ]
   },
+  "components\\GlobalCursor.tsx -> ./OrbitCursor": {
+    "id": 64292,
+    "files": [
+      "static/chunks/4292.9c6da4ca1b63d520.js"
+    ]
+  },
   "components\\GlobalCursor.tsx -> ./RocketCursor": {
     "id": 76156,
     "files": [
       "static/chunks/6156.2e272c4e60262617.js"
+    ]
+  },
+  "components\\GlobalCursor.tsx -> ./YellowArrowCursor": {
+    "id": 62995,
+    "files": [
+      "static/chunks/2995.427aa311ebe16133.js"
     ]
   }
 }

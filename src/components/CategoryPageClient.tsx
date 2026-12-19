@@ -45,6 +45,7 @@ export default function CategoryPageClient({ data }: { data: CategoryPageData })
 
       <PageBanner
         title="INTEGRATED CAPABILITIES"
+        titleAs="div"
         breadcrumbs={[
           { label: "SERVICES", href: "/services" },
           { label: (data.breadcrumb || data.heroTitle || "SERVICE").toUpperCase(), href: `/${data.slug}` },

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import InsightDetailView from "@/components/InsightDetailView";
 import { fetchBlogs, fetchBlogBySlug } from "@/lib/blogApi";
+import { getCanonicalUrl, normalizeMetadataText } from "@/lib/siteUrl";
 
 // Allow dynamic params with no-store caching
 export const dynamic = 'force-dynamic';
@@ -34,9 +35,9 @@ export async function generateMetadata({
     };
   }
   
-  const title = blog.meta_title || `${blog.title} | RND Technosoft Insights`;
-  const description = blog.meta_description || blog.tagline;
-  const pageUrl = blog.canonical || `https://rndtechnosoft.com/insights/${slug}`;
+  const title = normalizeMetadataText(blog.meta_title || `${blog.title} | RND Technosoft Insights`);
+  const description = normalizeMetadataText(blog.meta_description || blog.tagline);
+  const pageUrl = getCanonicalUrl(`/insights/${slug}`);
   const keywords = blog.meta_keywords
     ? (typeof blog.meta_keywords === "string" ? blog.meta_keywords.split(",").map((k) => k.trim()) : blog.meta_keywords)
     : [blog.title, blog.category, "RND Technosoft", "digital insights"];

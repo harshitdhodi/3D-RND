@@ -3,6 +3,7 @@
 import React from "react";
 import * as LucideIcons from "lucide-react";
 import { Sparkles, LucideProps } from "lucide-react";
+import { resolveImageUrl } from "@/lib/resolveImageUrl";
 
 export type IconType = React.ComponentType<{
   className?: string;
@@ -52,10 +53,10 @@ export function resolveIcon(
     str.startsWith("data:") ||
     /\.(svg|png|gif|webp|jpe?g|avif)(\?.*)?$/i.test(str)
   ) {
-    return function DynamicCustomIcon({ className, ...props }: any) {
+    return function DynamicCustomIcon({ className, strokeWidth: _sw, size: _sz, ...props }: any) {
       return (
         <img
-          src={str}
+          src={resolveImageUrl(str)}
           alt={str.split("/").pop() || "icon"}
           className={`object-contain inline-block ${className || ""}`}
           {...props}
@@ -66,7 +67,7 @@ export function resolveIcon(
 
   // 4. Emoji or short Unicode symbol (e.g. 🚀, 💡, ⭐)
   if (str.length <= 4 && /\p{Emoji}/u.test(str)) {
-    return function DynamicEmojiIcon({ className, ...props }: any) {
+    return function DynamicEmojiIcon({ className, strokeWidth: _sw, size: _sz, ...props }: any) {
       return (
         <span
           className={`inline-flex items-center justify-center leading-none select-none ${

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { getFooterInfo, DEFAULT_FOOTER_INFO } from "@/lib/getFooterInfo";
 import {
   ArrowUp,
   Mail,
@@ -16,6 +17,15 @@ import {
 } from "lucide-react";
 
 export default function RnDFooter() {
+  const [footerInfo, setFooterInfo] = useState(DEFAULT_FOOTER_INFO);
+
+  useEffect(() => {
+    getFooterInfo().then(setFooterInfo);
+  }, []);
+
+  const phonesList = footerInfo.contact_no || DEFAULT_FOOTER_INFO.contact_no || [];
+  const emailsList = footerInfo.email || DEFAULT_FOOTER_INFO.email || [];
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -99,7 +109,7 @@ export default function RnDFooter() {
             <Link href="/" className="inline-flex items-center gap-3 group">
               <div className="pr-3 rounded-xl transition-all flex items-center">
                 <img
-                  src="/logo.svg"
+                  src={footerInfo.logo || "/logo.svg"}
                   alt="RnD Technosoft Logo"
                   className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.03]"
                 />
@@ -107,7 +117,7 @@ export default function RnDFooter() {
             </Link>
 
             <p className="text-sm text-neutral-400 font-light leading-relaxed max-w-sm">
-              RnD Technosoft is an integrated digital agency engineering high-performance Next.js web applications, enterprise software architectures, omnichannel marketing funnels, and commercial 8K visual production.
+              {footerInfo.footer_desc}
             </p>
 
             <div className="pt-2 space-y-3.5 border-t border-white/10 text-xs">
@@ -116,14 +126,14 @@ export default function RnDFooter() {
                   Office Address
                 </span>
                 <a
-                  href="https://maps.app.goo.gl/7tX5zSdgBo65nbKL7"
+                  href={footerInfo.mapurl || "https://maps.app.goo.gl/7tX5zSdgBo65nbKL7"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-2.5 text-neutral-400 hover:text-white transition-colors leading-relaxed group"
                 >
                   <MapPin className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#FFD400] shrink-0 mt-0.5 transition-colors" />
                   <span className="underline-offset-2 hover:underline font-light">
-                    3rd Floor, Sapphire, Daman Rd, above Axis Bank, Daulat Nagar, Chala, Vapi, Gujarat 396191
+                    {footerInfo.address}
                   </span>
                 </a>
               </div>
@@ -132,13 +142,18 @@ export default function RnDFooter() {
                 <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-light block mb-1">
                   Contact Number
                 </span>
-                <a
-                  href="tel:+917304945823"
-                  className="flex items-center gap-2.5 text-neutral-400 hover:text-white transition-colors font-mono text-xs font-light group"
-                >
-                  <Phone className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#FFD400] shrink-0 transition-colors" />
-                  <span className="font-light">+91-730 494 5823</span>
-                </a>
+                <div className="flex flex-col gap-1.5">
+                  {phonesList.map((phone, idx) => (
+                    <a
+                      key={idx}
+                      href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                      className="flex items-center gap-2.5 text-neutral-400 hover:text-white transition-colors font-mono text-xs font-light group"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#FFD400] shrink-0 transition-colors" />
+                      <span className="font-light">{phone}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div>
@@ -146,20 +161,16 @@ export default function RnDFooter() {
                   Write Us
                 </span>
                 <div className="flex flex-col gap-1.5">
-                  <a
-                    href="mailto:bdm@rndtechnosoft.com"
-                    className="flex items-center gap-2.5 text-neutral-400 hover:text-white transition-colors font-mono text-xs font-light group"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#FFD400] shrink-0 transition-colors" />
-                    <span className="font-light hover:underline">bdm@rndtechnosoft.com</span>
-                  </a>
-                  <a
-                    href="mailto:rndtechnosoft@gmail.com"
-                    className="flex items-center gap-2.5 text-neutral-400 hover:text-white transition-colors font-mono text-xs font-light group"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#FFD400] shrink-0 transition-colors" />
-                    <span className="font-light hover:underline">rndtechnosoft@gmail.com</span>
-                  </a>
+                  {emailsList.map((email, idx) => (
+                    <a
+                      key={idx}
+                      href={`mailto:${email}`}
+                      className="flex items-center gap-2.5 text-neutral-400 hover:text-white transition-colors font-mono text-xs font-light group"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-neutral-500 group-hover:text-[#FFD400] shrink-0 transition-colors" />
+                      <span className="font-light hover:underline">{email}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>

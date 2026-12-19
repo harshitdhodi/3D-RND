@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import GlobalCursor from "@/components/GlobalCursor";
 import ExtensionHydrationSuppressor from "@/components/ExtensionHydrationSuppressor";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { getFooterInfo } from "@/lib/getFooterInfo";
+import { getCanonicalUrl, getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const plusJakarta = localFont({
@@ -66,8 +68,12 @@ const archia = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://rndtechnosoft.com"),
+export async function generateMetadata(): Promise<Metadata> {
+  const footerInfo = await getFooterInfo();
+  const faviconUrl = footerInfo.favicon || "/favicon.png";
+
+  return {
+  metadataBase: getSiteUrl(),
   title: {
     default:
       "RND Technosoft | Digital Agency — Web Development, Marketing, Branding & Media",
@@ -75,26 +81,6 @@ export const metadata: Metadata = {
   },
   description:
     "RND Technosoft is a full-service digital agency offering custom web development, mobile app development, custom software, e-commerce, SEO, digital marketing, branding, design and media production services to help businesses grow online.",
-  keywords: [
-    "RND Technosoft",
-    "digital agency",
-    "web development company",
-    "custom website development",
-    "mobile app development",
-    "custom software development",
-    "e-commerce website development",
-    "SEO services",
-    "digital marketing agency",
-    "social media marketing",
-    "PPC advertising",
-    "branding and design",
-    "logo design",
-    "graphic design",
-    "videography",
-    "photography",
-    "video editing",
-    "media production",
-  ],
   authors: [{ name: "RND Technosoft" }],
   creator: "RND Technosoft",
   publisher: "RND Technosoft",
@@ -110,9 +96,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: faviconUrl,
+    shortcut: faviconUrl,
+    apple: faviconUrl,
   },
   alternates: {
     canonical: "/",
@@ -122,7 +108,7 @@ export const metadata: Metadata = {
       "RND Technosoft | Digital Agency — Web Development, Marketing, Branding & Media",
     description:
       "RND Technosoft builds powerful digital experiences with custom web development, mobile apps, digital marketing, SEO, branding, design and media production services.",
-    url: "https://rndtechnosoft.com",
+    url: getCanonicalUrl("/"),
     siteName: "RND Technosoft",
     locale: "en_US",
     type: "website",
@@ -143,7 +129,8 @@ export const metadata: Metadata = {
       "Custom web development, mobile apps, digital marketing, SEO, branding, design and media production services by RND Technosoft.",
     images: ["/images/nebula_cloud_os_3d.jpg"],
   },
-};
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

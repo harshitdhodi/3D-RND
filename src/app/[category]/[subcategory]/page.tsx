@@ -5,6 +5,7 @@ import { getSectionHeading } from "@/lib/getSectionHeading";
 import ServiceDetailsView from "@/components/ServiceDetailsView";
 import { getPortfolioProjectBySlug, getPortfolioProjects, getPortfolioChildPageData } from "@/lib/getPortfolioData";
 import PortfolioProjectCaseStudyView from "@/components/PortfolioProjectCaseStudyView";
+import { getCanonicalUrl, normalizeMetadataText } from "@/lib/siteUrl";
 
 // Enable dynamic rendering so all subcategories from CMS are rendered live
 export const dynamic = 'force-dynamic';
@@ -175,22 +176,14 @@ export async function generateMetadata({
     const portfolioProject = await getPortfolioProjectBySlug(subcategory);
     if (portfolioProject) {
       const childPage = await getPortfolioChildPageData(portfolioProject);
-      const title = childPage.seo_title || `${portfolioProject.title} | Case Study & Engineering Showcase`;
-      const description = childPage.seo_description || portfolioProject.summary || portfolioProject.tagline || portfolioProject.subtitle;
-      const pageUrl = `https://rndtechnosoft.com/${category}/${subcategory}`;
+      const title = normalizeMetadataText(childPage.seo_title || `${portfolioProject.title} | Case Study & Engineering Showcase`);
+      const description = normalizeMetadataText(childPage.seo_description || portfolioProject.summary || portfolioProject.tagline || portfolioProject.subtitle);
+      const pageUrl = getCanonicalUrl(`/${category}/${subcategory}`);
       const ogImage = childPage.banner_image || portfolioProject.banner_image || portfolioProject.image || "/banner/service.png";
 
       return {
         title,
         description,
-        keywords: [
-          portfolioProject.title,
-          portfolioProject.category_title || category,
-          portfolioProject.client,
-          "Case Study",
-          "RND Technosoft",
-          ...(portfolioProject.tech_stack || []),
-        ],
         alternates: {
           canonical: pageUrl,
         },
@@ -224,21 +217,14 @@ export async function generateMetadata({
     };
   }
 
-  const title = resolved.service.metaTitle ||
-    `${resolved.service.title} ${resolved.service.highlightText || ''} | ${resolved.parentLabel}`;
-  const description = resolved.service.metaDescription || resolved.service.tagline;
-  const pageUrl = `https://rndtechnosoft.com/${category}/${subcategory}`;
+  const title = normalizeMetadataText(resolved.service.metaTitle ||
+    `${resolved.service.title} ${resolved.service.highlightText || ''} | ${resolved.parentLabel}`);
+  const description = normalizeMetadataText(resolved.service.metaDescription || resolved.service.tagline);
+  const pageUrl = getCanonicalUrl(`/${category}/${subcategory}`);
 
   return {
     title,
     description,
-    keywords: [
-      resolved.service.title,
-      resolved.parentLabel,
-      resolved.service.category,
-      resolved.service.badge,
-      "RND Technosoft",
-    ],
     alternates: {
       canonical: pageUrl,
     },

@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getIndustries, getIndustryDetail, getIndustryWorks, getIndustryConsultation } from "@/lib/getIndustriesData";
+import { getIndustries, getIndustryDetail, getIndustryWorks, getIndustryConsultation, getSectorMockupImage } from "@/lib/getIndustriesData";
 import { industriesList } from "@/data/industriesData";
 import IndustryDetailClientView from "@/components/IndustryDetailClientView";
+import { getCanonicalUrl, normalizeMetadataText } from "@/lib/siteUrl";
 
 export const dynamic = 'force-dynamic';
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const dbIndustries = await getIndustries();
@@ -32,7 +33,7 @@ export async function generateMetadata({
     };
   }
 
-  const pageUrl = `https://rndtechnosoft.com/industries/${industry.slug}`;
+  const pageUrl = getCanonicalUrl(`/industries/${industry.slug}`);
 
   // Custom metadata for manufacturing, healthcare, food-fmcg, retail-ecommerce, hospitality, and education
   const isManufacturing = industry.slug === "manufacturing";
@@ -41,6 +42,8 @@ export async function generateMetadata({
   const isRetail = industry.slug === "retail-ecommerce";
   const isHospitality = industry.slug === "hospitality";
   const isEducation = industry.slug === "education";
+  const isPharma = industry.slug === "pharmaceuticals-life-sciences";
+  const isAgri = industry.slug === "agriculture-agritech";
 
   const metaTitle = isManufacturing
     ? "Manufacturing Software & Digital Solutions | RND Technosoft"
@@ -54,7 +57,11 @@ export async function generateMetadata({
             ? "Hospitality Website & Digital Solutions | RND Technosoft"
             : isEducation
               ? "Education Website & Digital Solutions | RND Technosoft"
-              : `${industry.title} Digital Solutions | RND Technosoft`;
+              : isPharma
+                ? "Pharmaceutical & Life Sciences Digital Solutions | RND Technosoft"
+                : isAgri
+                  ? "Agriculture & Agritech Digital Solutions | RND Technosoft"
+                  : `${industry.title} Digital Solutions | RND Technosoft`;
 
   const metaDescription = isManufacturing
     ? "Explore manufacturing and industrial digital solutions by RND Technosoft, including custom software development, business applications, website development, digital marketing and branding."
@@ -68,26 +75,15 @@ export async function generateMetadata({
             ? "Explore hospitality digital solutions by RND Technosoft, including hotel website development, booking platforms, digital marketing, branding, photography and videography."
             : isEducation
               ? "Explore education and training digital solutions by RND Technosoft, including educational website development, LMS platforms, custom software, digital marketing, branding and media production."
-              : `${((industry as any).short_info || (industry as any).shortInfo || (industry as any).description || "").slice(0, 155)}...`;
+              : isPharma
+                ? "Explore pharmaceutical and life sciences digital solutions by RND Technosoft, including website development, custom software, digital marketing, branding and corporate media production."
+                : isAgri
+                  ? "Explore agriculture and agritech digital solutions by RND Technosoft, including agricultural website development, custom software, farm management platforms, digital marketing and branding."
+                  : `${((industry as any).short_info || (industry as any).shortInfo || (industry as any).description || "").slice(0, 155)}...`;
 
   return {
-    title: metaTitle,
-    description: metaDescription,
-    keywords: [
-      industry.title,
-      `${industry.title} digital solutions`,
-      `${industry.title} software solutions`,
-      industry.category,
-      industry.badge,
-      "RND Technosoft",
-      "web development",
-      "custom software",
-      "digital marketing",
-      "SEO services",
-      "branding and design",
-      "media production",
-      "Industry Solutions",
-    ],
+    title: normalizeMetadataText(metaTitle),
+    description: normalizeMetadataText(metaDescription),
     alternates: {
       canonical: pageUrl,
     },
@@ -174,6 +170,9 @@ export default async function IndustryDetailPage({
           role: s.role || s.capabilities || staticMatch?.role || "INDUSTRY-FOCUSED SOLUTIONS",
           deliverablesSummary: s.deliverablesSummary || s.description || staticMatch?.deliverablesSummary || "",
           badge: s.badge || staticMatch?.badge || `0${idx + 1} // SOLUTION`,
+          image: s.image || (staticMatch as any)?.image || "",
+          image_title: s.image_title || "",
+          image_alt: s.image_alt || "",
         };
       });
     }
@@ -245,40 +244,20 @@ export default async function IndustryDetailPage({
     return staticIndustry?.faqs || [];
   })();
 
-  // Helper to resolve industry mockup image reliably across CMS and static data
-  const resolveIndustryMockup = (slugKey: string, candidateImage?: string) => {
-    const staticMap: Record<string, string> = {
-      "manufacturing": "/Industries/manufacturing_mockup.png",
-      "healthcare": "/Industries/healthcare_mockup.png",
-      "food-fmcg": "/Industries/food_mockup.png",
-      "retail-ecommerce": "/Industries/retail_mockup.png",
-      "hospitality": "/Industries/hospitality_mockup.png",
-      "education": "/Industries/education_mockup.png",
-    };
-    if (candidateImage && candidateImage.startsWith("/Industries/") && !candidateImage.includes("undefined")) {
-      return candidateImage;
-    }
-    const s = (slugKey || "").toLowerCase();
-    for (const [key, path] of Object.entries(staticMap)) {
-      if (s.includes(key)) return path;
-    }
-    if (candidateImage && !candidateImage.startsWith("/uploads/") && candidateImage.trim() !== "") {
-      return candidateImage;
-    }
-    return staticMap[s] || staticIndustry?.image || "/Industries/manufacturing_mockup.png";
-  };
-
   // Combine industry basic info with detail content and static fallbacks
   const combinedIndustry = {
     ...staticIndustry,
     ...industry,
-    image: resolveIndustryMockup(slug, industry.image || staticIndustry?.image),
+    image: getSectorMockupImage(slug, industryDetail?.hero_image || industry.image || staticIndustry?.image),
     hero_tagline: industryDetail?.hero_tagline || industry.badge || staticIndustry?.badge || "INDUSTRY SOLUTIONS",
     tagline: industryDetail?.hero_heading || industry.tagline || staticIndustry?.tagline || industry.title,
     shortInfo: industryDetail?.hero_description || industry.short_info || staticIndustry?.shortInfo || industry.description || "",
-    heroMetrics: (industry.hero_metrics && industry.hero_metrics.length > 0)
-      ? industry.hero_metrics
-      : (staticIndustry?.heroMetrics || []),
+    heroMetrics: (industryDetail?.hero_metrics && industryDetail.hero_metrics.length > 0)
+      ? industryDetail.hero_metrics
+      : (industry.hero_metrics && industry.hero_metrics.length > 0)
+        ? industry.hero_metrics
+        : (staticIndustry?.heroMetrics || []),
+    hero_metrics_title: industryDetail?.hero_metrics_title || (industry.title ? `${industry.title.split('&')[0].trim()} Growth Priorities` : "Growth Priorities"),
 
     // Section 1: Pillars
     pillars_heading: industryDetail?.pillars_heading,
@@ -332,7 +311,7 @@ export default async function IndustryDetailPage({
   const combinedNextIndustry = {
     ...staticNextIndustry,
     ...nextIndustry,
-    image: resolveIndustryMockup(nextIndustry.slug, nextIndustry.image || staticNextIndustry?.image),
+    image: getSectorMockupImage(nextIndustry.slug, nextIndustry.image || staticNextIndustry?.image),
     shortInfo: nextIndustry.short_info || staticNextIndustry?.shortInfo || nextIndustry.description || "",
     heroMetrics: (nextIndustry.hero_metrics && nextIndustry.hero_metrics.length > 0)
       ? nextIndustry.hero_metrics

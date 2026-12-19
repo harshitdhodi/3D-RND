@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
       },
       {
+        protocol: "https",
+        hostname: "www.admin.rndtechnosoft.com",
+      },
+      {
+        protocol: "https",
+        hostname: "admin.rndtechnosoft.com",
+      },
+      {
         protocol: "http",
         hostname: "localhost",
       },
@@ -20,14 +28,16 @@ const nextConfig: NextConfig = {
     ],
   },
   async rewrites() {
+    const apiBase =
+      process.env.NEXT_PUBLIC_API_URL || "https://www.admin.rndtechnosoft.com";
     return [
       {
         source: "/uploads/:path*",
-        destination: "http://localhost:3058/uploads/:path*",
+        destination: `${apiBase}/uploads/:path*`,
       },
       {
         source: "/api/upload",
-        destination: "http://localhost:3058/api/upload",
+        destination: `${apiBase}/api/upload`,
       },
     ];
   },

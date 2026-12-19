@@ -4,6 +4,7 @@ import React, { useRef, useEffect } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { resolveImageUrl } from "@/lib/resolveImageUrl";
 
 export type RevealDirection = "top" | "left" | "right" | "bottom" | "auto";
 
@@ -124,7 +125,7 @@ export default function PrintRevealImage({
         className="absolute inset-0 w-full h-full will-change-transform will-change-[filter]"
       >
         <Image
-          src={src}
+          src={resolveImageUrl(src) || src}
           alt={alt}
           title={title}
           fill={fill}

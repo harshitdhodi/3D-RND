@@ -22,6 +22,8 @@ export default function ProjectEstimator() {
   const [selectedTimeline, setSelectedTimeline] = useState("4-8 Weeks");
   const [selectedTier, setSelectedTier] = useState("Growth");
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", email: "", notes: "" });
 
   const serviceOptions = [
@@ -49,10 +51,40 @@ export default function ProjectEstimator() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    router.push("/thank-you?type=estimator");
+    setIsSubmitting(true);
+    setErrorMessage(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          service: selectedServices.join(", "),
+          timeline: selectedTimeline,
+          budget: selectedTier,
+          message:
+            form.notes.trim() ||
+            `Project Estimate Request: ${selectedServices.join(", ")} (${selectedTier}, ${selectedTimeline})`,
+          source: "Project Estimator",
+          source_page: "/services",
+          collection: "service_cta",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Failed to submit estimate request.");
+      }
+      setSubmitted(true);
+      router.push("/thank-you?type=estimator");
+    } catch (err: any) {
+      console.error("ProjectEstimator submit error:", err);
+      setErrorMessage(err.message || "Failed to submit estimate request.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -219,6 +251,12 @@ export default function ProjectEstimator() {
                 </div>
               </div>
 
+              {errorMessage && (
+                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-red-400 text-xs">
+                  {errorMessage}
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <div className="flex items-center gap-2 text-xs text-slate-400">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -226,9 +264,10 @@ export default function ProjectEstimator() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all"
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all disabled:opacity-60"
                 >
-                  <span>Request Engineering Proposal</span>
+                  <span>{isSubmitting ? "Submitting..." : "Request Engineering Proposal"}</span>
                   <Send className="w-4 h-4" />
                 </button>
               </div>

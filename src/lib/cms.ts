@@ -73,8 +73,8 @@ export async function fetchInsightsBanner(): Promise<InsightsBannerData> {
 // Return dynamic briefing data with static fallback
 export async function fetchInsightsBriefing(): Promise<InsightsBriefingData> {
   try {
-    const res = await fetch(`${API_BASE_URL}/api/data/insights_briefing`, {
-      next: { revalidate: 60 },
+    const res = await fetch(`${API_BASE_URL}/api/data/insights_briefing?limit=1`, {
+      cache: "no-store",
     });
     if (res.ok) {
       const json = await res.json();

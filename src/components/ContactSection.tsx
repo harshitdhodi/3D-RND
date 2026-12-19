@@ -246,6 +246,12 @@ export default function ContactSection() {
         e.preventDefault();
         if (!formData.name || !formData.email || !formData.message) return;
 
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(formData.email.trim())) {
+            setErrorMessage("Please enter a valid email address.");
+            return;
+        }
+
         setIsSubmitting(true);
         setErrorMessage(null);
 
@@ -522,15 +528,33 @@ export default function ContactSection() {
                                     />
                                     <label htmlFor="terms" className="text-xs text-neutral-400 font-light leading-relaxed cursor-pointer select-none">
                                         By checking the box you agree to our{" "}
-                                        <span className="text-white hover:text-[#FFD400] underline transition-colors">
+                                        <Link
+                                            href="/terms-of-service"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={(e) => e.stopPropagation()}
+                                            className="text-white hover:text-[#FFD400] underline transition-colors"
+                                        >
                                             Terms of Service
-                                        </span>{" "}
+                                        </Link>{" "}
                                         and{" "}
-                                        <span className="text-white hover:text-[#FFD400] underline transition-colors">
+                                        <Link
+                                            href="/privacy-policy"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={(e) => e.stopPropagation()}
+                                            className="text-white hover:text-[#FFD400] underline transition-colors"
+                                        >
                                             Privacy Policy
-                                        </span>.
+                                        </Link>.
                                     </label>
                                 </div>
+
+                                {errorMessage && (
+                                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs sm:text-sm font-medium">
+                                        {errorMessage}
+                                    </div>
+                                )}
 
                                 {/* Submit Button */}
                                 <div className="form-field-anim">

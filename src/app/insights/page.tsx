@@ -496,7 +496,14 @@ export default function InsightsPage() {
             </div>
 
             <div className="briefing-anim-item relative z-10 shrink-0">
-              <CyberButton href={briefing.btn_link || "/#contact"} size="lg">
+              <CyberButton
+                href={
+                  briefing.btn_link === "/contact-us" || briefing.btn_link === "/contact-us/"
+                    ? "/contact-us#contact-form"
+                    : briefing.btn_link || "/contact-us#contact-form"
+                }
+                size="lg"
+              >
                 {briefing.btn_text || "SUBSCRIBE TO BRIEFINGS"}
               </CyberButton>
             </div>

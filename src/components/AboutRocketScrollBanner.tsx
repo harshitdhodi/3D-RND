@@ -460,11 +460,7 @@ export default function AboutRocketScrollBanner({
             {/* LEFT SIDE: ABOUT US DATA */}
             <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center max-w-2xl">
               <div
-                className={`transition-all duration-700 ease-out flex flex-col space-y-4 sm:space-y-4.5 ${
-                  isRocketPassed
-                    ? "opacity-100 translate-y-0 pointer-events-auto scale-100"
-                    : "opacity-0 translate-y-8 pointer-events-none scale-[0.97]"
-                }`}
+                className="transition-all duration-700 ease-out flex flex-col space-y-4 sm:space-y-4.5 opacity-100 translate-y-0 pointer-events-auto scale-100"
               >
                 {/* 1. Category Indicator Tag with Origin Badge */}
                 <div>

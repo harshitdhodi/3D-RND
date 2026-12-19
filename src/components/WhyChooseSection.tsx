@@ -937,9 +937,9 @@ export default function WhyChooseSection({
             <span>{activeBadge}</span>
           </div>
 
-          <h2 className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white mb-3 min-h-[52px] sm:min-h-[60px] md:min-h-[68px] leading-[1.15]">
+          <h2 className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white mb-3 min-h-[52px] sm:min-h-[60px] md:min-h-[68px] leading-[1.15] break-normal">
             {activeTitlePrefix}{" "}
-            <span className="text-[#FFD400] inline-block">
+            <span className="text-[#FFD400] inline-block whitespace-nowrap">
               {currentText}
               <span className="inline-block w-[3px] sm:w-[4px] h-[0.85em] bg-[#FFD400] ml-1.5 align-middle animate-cursor-blink shadow-[0_0_10px_#FFD400]" />
             </span>

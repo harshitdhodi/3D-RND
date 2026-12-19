@@ -98,6 +98,15 @@ export const DEFAULT_SECTION_HEADINGS: Record<string, SectionHeading> = {
     tagline:
       "A battle-tested 6-stage engineering lifecycle designed for speed, clarity, and uncompromising technical precision.",
   },
+  mission_cta: {
+    section_name: "mission_cta",
+    badge: "LET'S CONNECT | START A CONVERSATION",
+    title: "HAVE A VISION? LET'S MAKE IT HAPPEN.",
+    subtitle:
+      "Whether you're looking to build smarter technology, accelerate digital growth, create a distinctive brand or produce compelling visual content, RND Technosoft is ready to bring your next big idea to life.",
+    tagline:
+      "Tell us what you're envisioning. Let's explore the possibilities and build something that moves your business forward.",
+  },
   team_members: {
     section_name: "team_members",
     badge: "LEADERSHIP & SQUADS // CULTURE",

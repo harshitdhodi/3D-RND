@@ -5,6 +5,9 @@ import ExtensionHydrationSuppressor from "@/components/ExtensionHydrationSuppres
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { getFooterInfo } from "@/lib/getFooterInfo";
 import { getCanonicalUrl, getSiteUrl } from "@/lib/siteUrl";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import TalkToButton from "@/components/TalkToButton";
+import { getContactInfo } from "@/lib/getContactInfo";
 import "./globals.css";
 
 const plusJakarta = localFont({
@@ -137,11 +140,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const contactInfo = await getContactInfo();
+
   return (
     <html
       lang="en"
@@ -152,6 +157,8 @@ export default function RootLayout({
         <ExtensionHydrationSuppressor />
         <AnalyticsTracker />
         <GlobalCursor />
+        <WhatsAppButton phoneNumber={contactInfo.whatsapp} />
+        <TalkToButton email="ravi@rndtechnosoft.com" />
         {children}
       </body>
     </html>

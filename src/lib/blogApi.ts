@@ -58,6 +58,9 @@ function transformBlogData(backendBlog: any): BlogDetail {
     contentSections: backendBlog.contentSections || [],
     faqs: backendBlog.faqs || [],
     beforeAfter: backendBlog.beforeAfter,
+    consultationBadge: backendBlog.consultationBadge || backendBlog.consultation_badge || "",
+    consultationTitle: backendBlog.consultationTitle || backendBlog.consultation_title || "",
+    consultationDescription: backendBlog.consultationDescription || backendBlog.consultation_description || "",
   };
 }
 
@@ -177,6 +180,31 @@ export async function fetchRecentBlogs(limit = 3): Promise<BlogDetail[]> {
  */
 export async function fetchBlogCategories(): Promise<string[]> {
   try {
+    const res = await fetch(`${API_BASE_URL}/api/public/data/insights_categories?limit=100`, {
+      cache: "no-store",
+    });
+
+    if (res.ok) {
+      const json = await res.json();
+      const records = Array.isArray(json)
+        ? json
+        : Array.isArray(json?.data)
+        ? json.data
+        : Array.isArray(json?.records)
+        ? json.records
+        : [];
+
+      const cmsCategories = records
+        .filter((item: any) => item && item.is_active !== false && item.status !== "inactive")
+        .sort((a: any, b: any) => (Number(a.order) || 999) - (Number(b.order) || 999))
+        .map((item: any) => String(item.name || item.title || item.category || item.label || "").trim())
+        .filter((name: string) => name.length > 0 && name.toLowerCase() !== "all");
+
+      if (cmsCategories.length > 0) {
+        return ["All", ...Array.from(new Set<string>(cmsCategories))];
+      }
+    }
+
     const blogs = await fetchBlogs();
     const categories = new Set<string>();
 

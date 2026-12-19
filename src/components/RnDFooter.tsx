@@ -269,7 +269,13 @@ export default function RnDFooter() {
         {/* Policies, Copyright & Back to Top */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-400 pt-2">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6">
-            <span>© 2026 RnD Technosoft Pvt. Ltd. All rights reserved.</span>
+            <span>
+              © 2026{" "}
+              <Link href="/" className="hover:text-white hover:underline transition-colors">
+                RnD Technosoft Pvt. Ltd.
+              </Link>{" "}
+              All rights reserved.
+            </span>
             <Link href="/privacy-policy" className="hover:text-white hover:underline transition-colors">
               Privacy Policy
             </Link>

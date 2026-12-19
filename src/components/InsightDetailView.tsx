@@ -882,44 +882,19 @@ export default function InsightDetailView({
         <section id="inquiry-form" className="max-w-[1560px] mx-auto px-5 md:px-8 lg:px-12 py-16 border-t border-white/10 scroll-mt-24">
           <div className="bg-[#0c0e14] border border-white/15 p-8 sm:p-12 shadow-2xl relative overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             
-            {/* Left Column (5 cols): Briefing Thesis & Direct Atelier Concierge */}
+            {/* Left Column (5 cols): Briefing Thesis */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
                 <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#FFD400] font-semibold flex items-center space-x-2">
                   <Building2 className="w-4 h-4" />
-                  <span>Private Commission // Consultation Suite</span>
+                  <span>{article.consultationBadge || "Private Commission // Consultation Suite"}</span>
                 </span>
                 <h2 className="font-[family-name:var(--font-syne)] text-2xl sm:text-3xl lg:text-4xl text-white font-bold uppercase leading-tight">
-                  Discuss Your Architecture
+                  {article.consultationTitle || "Discuss Your Architecture"}
                 </h2>
                 <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-light">
-                  Connect with our principal software architects and engineering leads for confidential scoping, system audit, or spatial 3D implementation.
+                  {article.consultationDescription || "Connect with our principal software architects and engineering leads for confidential scoping, system audit, or spatial 3D implementation."}
                 </p>
-              </div>
-
-              {/* Atelier Concierge Details */}
-              <div className="p-5 bg-white/[0.02] border border-white/10 shadow-lg space-y-3 text-xs font-mono">
-                <span className="text-[11px] uppercase tracking-widest text-[#FFD400] font-semibold block pb-2 border-b border-white/10">
-                  Direct Atelier Concierge
-                </span>
-                <div className="space-y-2 text-neutral-300">
-                  <p className="flex items-center justify-between">
-                    <span className="text-neutral-500">Inquiry:</span>
-                    <strong className="text-white hover:text-[#FFD400] transition-colors">private@rndtechnosoft.com</strong>
-                  </p>
-                  <p className="flex items-center justify-between">
-                    <span className="text-neutral-500">Studio Phone:</span>
-                    <strong className="text-white">+91 22 2490 8800</strong>
-                  </p>
-                  <p className="flex items-center justify-between">
-                    <span className="text-neutral-500">HQ Nodes:</span>
-                    <strong className="text-white">Mumbai &amp; Global Cloud Nodes</strong>
-                  </p>
-                  <p className="flex items-center justify-between pt-1 border-t border-white/5">
-                    <span className="text-neutral-500">Response SLA:</span>
-                    <span className="text-[#FFD400] font-bold">Within 4 business hours</span>
-                  </p>
-                </div>
               </div>
             </div>
 

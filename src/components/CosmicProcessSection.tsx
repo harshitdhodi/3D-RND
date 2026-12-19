@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles, CheckCircle2 } from "lucide-react";
 import { ProcessStepItem, DEFAULT_PROCESS_DATA } from "@/lib/getProcessData";
+import { SectionHeading } from "@/lib/getSectionHeading";
 
 export interface CosmicProcessSectionProps {
   className?: string;
@@ -15,6 +16,7 @@ export interface CosmicProcessSectionProps {
   highlightTitle?: string;
   description?: string;
   initialData?: ProcessStepItem[];
+  initialHeading?: SectionHeading | null;
 }
 
 /**
@@ -56,7 +58,13 @@ export default function CosmicProcessSection({
   highlightTitle = "EVERY POSSIBILITY.",
   description = "Every great outcome starts with an idea. At RND Technosoft, we follow a collaborative, insight-driven approach that brings strategy, technology and creativity together. ",
   initialData = DEFAULT_PROCESS_DATA,
+  initialHeading,
 }: CosmicProcessSectionProps = {}) {
+  const activeBadge = initialHeading?.badge || badge;
+  const activeTitle = initialHeading?.title || title;
+  const activeHighlightTitle = initialHeading?.title ? "" : highlightTitle;
+  const activeDescription =
+    initialHeading?.tagline || initialHeading?.subtitle || description;
   const [activeStep, setActiveStep] = useState<number>(0);
   const sectionRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -226,7 +234,7 @@ export default function CosmicProcessSection({
         <div className="process-meta-bar flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10 font-mono text-xs text-neutral-400 uppercase tracking-widest">
           <div className="flex items-center space-x-3">
             <span className="text-[#FFD400] font-bold text-sm">➔</span>
-            <span className="text-[#FFD400] font-semibold">{badge}</span>
+            <span className="text-[#FFD400] font-semibold">{activeBadge}</span>
           </div>
 
           <div className="hidden sm:flex items-center space-x-4">
@@ -264,18 +272,22 @@ export default function CosmicProcessSection({
             {/* Left: Giant Bold Syne Heading matching section headers */}
             <div className="lg:col-span-7">
               <h2 className="font-[family-name:var(--font-syne)] text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-white uppercase tracking-tight leading-[1.08] select-none">
-                {title}{" "}
-                <br className="hidden sm:inline" />
-                <span className="text-[#FFD400] drop-shadow-[0_0_35px_rgba(255,212,0,0.4)]">
-                  {highlightTitle}
-                </span>
+                {activeTitle}{" "}
+                {activeHighlightTitle && (
+                  <>
+                    <br className="hidden sm:inline" />
+                    <span className="text-[#FFD400] drop-shadow-[0_0_35px_rgba(255,212,0,0.4)]">
+                      {activeHighlightTitle}
+                    </span>
+                  </>
+                )}
               </h2>
             </div>
 
             {/* Right: Architectural Insight Paragraph */}
             <div className="lg:col-span-5 pt-1 lg:pt-2">
               <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed font-[family-name:var(--font-jakarta)] border-l-2 border-[#FFD400]/50 pl-5">
-                {description}
+                {activeDescription}
               </p>
             </div>
           </div>

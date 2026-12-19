@@ -76,7 +76,9 @@ export default async function Home() {
     portfolioHeading,
     whyChooseHeading,
     industriesHeading,
+    cosmicProcessHeading,
     insightsHeading,
+    missionCtaHeading,
     pageComponents,
   ] = await Promise.all([
     getHeroData(),
@@ -90,7 +92,9 @@ export default async function Home() {
     getSectionHeading("portfolio_projects"),
     getSectionHeading("why_choose_section"),
     getSectionHeading("industries"),
+    getSectionHeading("cosmic_process"),
     getSectionHeading("insights"),
+    getSectionHeading("mission_cta"),
     getPageComponents("home"),
   ]);
 
@@ -117,11 +121,11 @@ export default async function Home() {
     featured_projects: <FeaturedProjectsSection key="featured_projects" initialData={portfolioData} initialHeading={portfolioHeading} />,
     why_choose: <WhyChooseSection key="why_choose" initialData={whyChooseData} initialHeading={whyChooseHeading} />,
     industries_served: <IndustriesServedSection key="industries_served" initialData={industriesData} initialHeading={industriesHeading} />,
-    cosmic_process: <CosmicProcessSection key="cosmic_process" initialData={processData} />,
+    cosmic_process: <CosmicProcessSection key="cosmic_process" initialData={processData} initialHeading={cosmicProcessHeading} />,
     results_trust: <ResultsTrustSection key="results_trust" />,
     creative_showreel: <CreativeShowreelSection key="creative_showreel" />,
     insights: <InsightsSection key="insights" initialArticles={recentBlogs} initialHeading={insightsHeading} />,
-    mission_cta: <MissionCTASection key="mission_cta" />,
+    mission_cta: <MissionCTASection key="mission_cta" initialHeading={missionCtaHeading} />,
   };
 
   return (

@@ -5,8 +5,21 @@ import { useRouter } from "next/navigation";
 import { Rocket, Send, Sparkles, Phone, Mail, CheckCircle2 } from "lucide-react";
 import CyberButton from "@/components/CyberButton";
 import { getContactInfo, DEFAULT_CONTACT_INFO } from "@/lib/getContactInfo";
+import { SectionHeading } from "@/lib/getSectionHeading";
 
-export default function MissionCTASection() {
+export interface MissionCTASectionProps {
+  initialHeading?: SectionHeading | null;
+}
+
+export default function MissionCTASection({ initialHeading }: MissionCTASectionProps = {}) {
+  const activeBadge = initialHeading?.badge || "LET'S CONNECT | START A CONVERSATION";
+  const activeTitle = initialHeading?.title;
+  const activeSubtitle =
+    initialHeading?.subtitle ||
+    "Whether you're looking to build smarter technology, accelerate digital growth, create a distinctive brand or produce compelling visual content, RND Technosoft is ready to bring your next big idea to life.";
+  const activeTagline =
+    initialHeading?.tagline ||
+    "Tell us what you're envisioning. Let's explore the possibilities and build something that moves your business forward.";
   const router = useRouter();
   const [contactInfo, setContactInfo] = useState(DEFAULT_CONTACT_INFO);
 
@@ -75,7 +88,7 @@ export default function MissionCTASection() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-24 lg:py-28 bg-transparent text-white overflow-hidden border-t border-white/5 px-4 sm:px-8 lg:px-12">
+    <section id="contact" className="relative py-20 sm:py-24 lg:py-28 bg-transparent text-white overflow-hidden border-t border-white/5 px-4 sm:px-8 lg:px-12 scroll-mt-20">
       {/* Warp Portal Ambient Glows */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-[#FFD400]/8 blur-[200px] rounded-full pointer-events-none" />
       <div className="absolute -bottom-20 left-1/4 w-[500px] h-[500px] bg-cyan-500/5 blur-[180px] rounded-full pointer-events-none" />
@@ -90,30 +103,31 @@ export default function MissionCTASection() {
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFD400]/10 border border-[#FFD400]/30 text-[#FFD400] text-xs font-mono font-medium tracking-[0.25em] uppercase mb-6">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{contactInfo.home_badge}</span>
+                <span>{activeBadge}</span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-[family-name:var(--font-syne)] font-bold tracking-tight leading-[1.1] uppercase text-white mb-8">
-                {headingLines.map((line, i) => (
-                  <span key={i}>
-                    {line}
-                    {i < headingLines.length - 1 && <br />}
-                  </span>
-                ))}
+                {activeTitle ? (
+                  activeTitle
+                ) : (
+                  <>
+                    HAVE A VISION?
+                    <br />
+                    LET&apos;S MAKE IT
+                    <br />
+                    HAPPEN.
+                  </>
+                )}
               </h2>
 
               <div className="space-y-5 mb-8">
-                {contactInfo.home_desc_1 && (
-                  <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
-                    {contactInfo.home_desc_1}
-                  </p>
-                )}
+                <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
+                  {activeSubtitle}
+                </p>
 
-                {contactInfo.home_desc_2 && (
-                  <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
-                    {contactInfo.home_desc_2}
-                  </p>
-                )}
+                <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light">
+                  {activeTagline}
+                </p>
               </div>
 
               <div className="space-y-3 pt-6 border-t border-white/10">

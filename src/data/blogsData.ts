@@ -107,6 +107,9 @@ export interface BlogDetail {
     answer: string;
   }[];
   beforeAfter?: BeforeAfterData;
+  consultationBadge?: string;
+  consultationTitle?: string;
+  consultationDescription?: string;
 }
 
 export const blogsData: BlogDetail[] = [

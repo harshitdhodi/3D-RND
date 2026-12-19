@@ -159,7 +159,7 @@ export default function ServiceCardsSection({
                         </div>
 
                         <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-                          <CyberButton href="/services" size="sm">
+                          <CyberButton href={service.slug ? `/${service.slug}` : "/services"} size="sm">
                             EXPLORE SERVICE
                           </CyberButton>
                           <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#FFD400]/10 border border-[#FFD400]/30 text-[#FFD400] font-bold">

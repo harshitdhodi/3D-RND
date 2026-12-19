@@ -41,7 +41,7 @@ export default async function ContactUsPage() {
       )}
 
       {isSectionActive(pageComponents, "contact_section") && (
-        <main className="relative z-10" style={getSectionStyle(pageComponents, "contact_section")}>
+        <main id="contact-form" className="relative z-10 scroll-mt-20" style={getSectionStyle(pageComponents, "contact_section")}>
           <ContactSection />
         </main>
       )}

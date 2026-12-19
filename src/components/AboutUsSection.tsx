@@ -28,23 +28,29 @@ function WaveText({
   const words = text.trim().split(" ");
   const baseDisplay = className.includes("block") && !className.includes("inline-block") ? "" : "inline-block";
   return (
-    <span className={`${baseDisplay} ${text.endsWith(" ") ? "mr-[0.35em]" : ""} ${className}`.trim()}>
-      {words.map((word, wordIdx) => (
-        <span
-          key={wordIdx}
-          className={`inline-block whitespace-nowrap ${wordIdx < words.length - 1 ? "mr-[0.35em]" : ""
-            }`}
-        >
-          {word.split("").map((char, charIdx) => (
-            <span
-              key={charIdx}
-              className="wave-char inline-block will-change-transform"
-            >
-              {char}
-            </span>
-          ))}
-        </span>
-      ))}
+    <span
+      aria-label={text}
+      className={`${baseDisplay} ${text.endsWith(" ") ? "mr-[0.35em]" : ""} ${className}`.trim()}
+    >
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {words.map((word, wordIdx) => (
+          <span
+            key={wordIdx}
+            className={`inline-block whitespace-nowrap ${wordIdx < words.length - 1 ? "mr-[0.35em]" : ""
+              }`}
+          >
+            {word.split("").map((char, charIdx) => (
+              <span
+                key={charIdx}
+                className="wave-char inline-block will-change-transform"
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
     </span>
   );
 }

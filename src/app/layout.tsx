@@ -117,7 +117,7 @@ export async function generateMetadata(): Promise<Metadata> {
     type: "website",
     images: [
       {
-        url: "/images/nebula_cloud_os_3d.jpg",
+        url: "/images/rnd-technosoft-og.jpg",
         width: 1200,
         height: 630,
         alt: "RND Technosoft — Digital Growth Partner",
@@ -130,7 +130,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "RND Technosoft | Digital Agency — Web, Marketing, Branding & Media",
     description:
       "Custom web development, mobile apps, digital marketing, SEO, branding, design and media production services by RND Technosoft.",
-    images: ["/images/nebula_cloud_os_3d.jpg"],
+    images: ["/images/rnd-technosoft-og.jpg"],
   },
   };
 }
@@ -146,14 +146,69 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const contactInfo = await getContactInfo();
+  const siteUrl = getSiteUrl();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: "RND Technosoft",
+        url: siteUrl,
+        logo: `${siteUrl}/rnd_logo.webp`,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: contactInfo.phone || "+91-730 494 5823",
+          email: contactInfo.email || "bdm@rndtechnosoft.com",
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi", "Gujarati"],
+        },
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${siteUrl}/#localbusiness`,
+        name: "RND Technosoft",
+        url: siteUrl,
+        image: `${siteUrl}/images/nebula_cloud_os_3d.jpg`,
+        telephone: contactInfo.phone || "+91-730 494 5823",
+        email: contactInfo.email || "bdm@rndtechnosoft.com",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            contactInfo.address ||
+            "3rd Floor, Sapphire, Daman Rd, above Axis Bank, Daulat Nagar, Chala",
+          addressLocality: "Vapi",
+          addressRegion: "GJ",
+          postalCode: "396191",
+          addressCountry: "IN",
+        },
+        openingHours: contactInfo.working_hours || "Mo-Fr 09:00-18:00",
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: "RND Technosoft",
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+      },
+    ],
+  };
 
   return (
     <html
-      lang="en"
+      lang="en-IN"
       suppressHydrationWarning
       className={`${plusJakarta.variable} ${geistMono.variable} ${bebasNeue.variable} ${syne.variable} ${archia.variable} scroll-smooth dark`}
     >
       <body suppressHydrationWarning className="min-h-screen bg-[#050608] text-white antialiased font-[family-name:var(--font-jakarta)] selection:bg-[#FFD400] selection:text-black">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ExtensionHydrationSuppressor />
         <AnalyticsTracker />
         <GlobalCursor />

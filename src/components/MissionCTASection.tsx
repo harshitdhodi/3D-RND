@@ -39,6 +39,8 @@ export default function MissionCTASection({ initialHeading }: MissionCTASectionP
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
+    company: "",
+    phone: "",
     email: "",
     service: "Websites & Web Apps",
     message: "",
@@ -57,6 +59,8 @@ export default function MissionCTASection({ initialHeading }: MissionCTASectionP
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: formData.name,
+          company: formData.company,
+          phone: formData.phone,
           email: formData.email,
           service: formData.service,
           message: formData.message,
@@ -69,10 +73,19 @@ export default function MissionCTASection({ initialHeading }: MissionCTASectionP
         throw new Error(data.error || "Failed to send message. Please try again.");
       }
 
+      if (typeof window !== "undefined" && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === "function") {
+        (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("event", "generate_lead", {
+          event_category: "contact",
+          event_label: formData.service,
+        });
+      }
+
       setSubmitted(true);
       router.push("/thank-you?type=inquiry");
       setFormData({
         name: "",
+        company: "",
+        phone: "",
         email: "",
         service: "Websites & Web Apps",
         message: "",
@@ -184,36 +197,74 @@ export default function MissionCTASection({ initialHeading }: MissionCTASectionP
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
-                    <div>
-                      <label className="block text-sm text-white/70 mb-2">
-                        Your Name / Company Name
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) =>
-                          setFormData({ ...formData, name: e.target.value })
-                        }
-                        placeholder="Enter your name or organisation"
-                        className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FFD400]/50 transition-colors"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="mission-name" className="block text-sm text-white/70 mb-2">
+                          Your Name
+                        </label>
+                        <input
+                          id="mission-name"
+                          type="text"
+                          required
+                          value={formData.name}
+                          onChange={(e) =>
+                            setFormData({ ...formData, name: e.target.value })
+                          }
+                          placeholder="Enter your name"
+                          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FFD400]/50 transition-colors"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="mission-company" className="block text-sm text-white/70 mb-2">
+                          Company Name <span className="text-white/40">(Optional)</span>
+                        </label>
+                        <input
+                          id="mission-company"
+                          type="text"
+                          value={formData.company}
+                          onChange={(e) =>
+                            setFormData({ ...formData, company: e.target.value })
+                          }
+                          placeholder="Your company"
+                          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FFD400]/50 transition-colors"
+                        />
+                      </div>
                     </div>
 
-                    <div>
-                      <label className="block text-sm text-white/70 mb-2">
-                        Business Email Address
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) =>
-                          setFormData({ ...formData, email: e.target.value })
-                        }
-                        placeholder="you@company.com"
-                        className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FFD400]/50 transition-colors"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="mission-email" className="block text-sm text-white/70 mb-2">
+                          Business Email Address
+                        </label>
+                        <input
+                          id="mission-email"
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) =>
+                            setFormData({ ...formData, email: e.target.value })
+                          }
+                          placeholder="you@company.com"
+                          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FFD400]/50 transition-colors"
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="mission-phone" className="block text-sm text-white/70 mb-2">
+                          Phone Number <span className="text-white/40">(Optional)</span>
+                        </label>
+                        <input
+                          id="mission-phone"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) =>
+                            setFormData({ ...formData, phone: e.target.value })
+                          }
+                          placeholder="+91 98765 43210"
+                          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FFD400]/50 transition-colors"
+                        />
+                      </div>
                     </div>
 
                     <div>

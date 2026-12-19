@@ -362,6 +362,35 @@ export default function PageBanner({
       {/* Foreground Content: Main Heading and Breadcrumb Only */}
       <div className="banner-content-wrap relative z-10 w-full max-w-7xl mx-auto flex flex-col items-start will-change-transform">
         {/* Breadcrumb */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: "https://rndtechnosoft.com/",
+                },
+                ...normalizedCrumbs.map((crumb, idx) => ({
+                  "@type": "ListItem",
+                  position: idx + 2,
+                  name: crumb.label,
+                  ...(crumb.href
+                    ? {
+                        item: crumb.href.startsWith("http")
+                          ? crumb.href
+                          : `https://rndtechnosoft.com${crumb.href.startsWith("/") ? "" : "/"}${crumb.href}`,
+                      }
+                    : {}),
+                })),
+              ],
+            }),
+          }}
+        />
         <nav
           aria-label="Breadcrumb"
           className="banner-nav-anim flex flex-wrap items-center gap-1 sm:gap-2 text-[9px] sm:text-xs font-mono uppercase tracking-widest text-white/80 mb-1 sm:mb-4 pb-0.5 sm:pb-2 border-b border-white/20 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
@@ -405,20 +434,55 @@ export default function PageBanner({
         <div className="flex flex-col drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
           {firstLine ? (
             <>
-              <TitleTag className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}>
-                {firstLine.split("").map((char, idx) => (
-                  <span
-                    key={idx}
-                    className="typewriter-char-1 inline-block"
-                  >
-                    {char === " " ? "\u00A0" : char}
-                  </span>
-                ))}
+              <TitleTag
+                aria-label={firstLine}
+                className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}
+              >
+                <span className="sr-only">{firstLine}</span>
+                <span aria-hidden="true">
+                  {firstLine.split("").map((char, idx) => (
+                    <span
+                      key={idx}
+                      className="typewriter-char-1 inline-block"
+                    >
+                      {char === " " ? "\u00A0" : char}
+                    </span>
+                  ))}
+                </span>
               </TitleTag>
               <div className="flex items-center gap-1.5 sm:gap-4 mt-1 sm:mt-3">
                 <span className="banner-line-anim w-5 sm:w-12 md:w-16 h-[2px] sm:h-[2.5px] bg-[#FFD400] block shrink-0 shadow-[0_0_14px_rgba(255,212,0,0.9)]" />
                 <div className="flex items-center">
-                  <span className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}>
+                  <span
+                    aria-label={secondLine}
+                    className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}
+                  >
+                    <span className="sr-only">{secondLine}</span>
+                    <span aria-hidden="true">
+                      {secondLine.split("").map((char, idx) => (
+                        <span
+                          key={idx}
+                          className="typewriter-char-2 inline-block"
+                        >
+                          {char === " " ? "\u00A0" : char}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="typewriter-caret inline-block w-[2.5px] sm:w-[4px] md:w-[6px] h-[0.7em] sm:h-[0.75em] bg-[#FFD400] ml-1 sm:ml-2 align-middle shadow-[0_0_12px_rgba(255,212,0,0.95)]" />
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="flex items-center gap-1.5 sm:gap-4">
+              <span className="banner-line-anim w-5 sm:w-12 md:w-16 h-[2px] sm:h-[2.5px] bg-[#FFD400] block shrink-0 shadow-[0_0_14px_rgba(255,212,0,0.9)]" />
+              <div className="flex items-center">
+                <TitleTag
+                  aria-label={secondLine}
+                  className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}
+                >
+                  <span className="sr-only">{secondLine}</span>
+                  <span aria-hidden="true">
                     {secondLine.split("").map((char, idx) => (
                       <span
                         key={idx}
@@ -428,25 +492,8 @@ export default function PageBanner({
                       </span>
                     ))}
                   </span>
-                  <span className="typewriter-caret inline-block w-[2.5px] sm:w-[4px] md:w-[6px] h-[0.7em] sm:h-[0.75em] bg-[#FFD400] ml-1 sm:ml-2 align-middle shadow-[0_0_12px_rgba(255,212,0,0.95)]" />
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="flex items-center gap-1.5 sm:gap-4">
-              <span className="banner-line-anim w-5 sm:w-12 md:w-16 h-[2px] sm:h-[2.5px] bg-[#FFD400] block shrink-0 shadow-[0_0_14px_rgba(255,212,0,0.9)]" />
-              <div className="flex items-center">
-                <TitleTag className={`${titleSizeClass} font-[family-name:var(--font-syne)] font-bold tracking-tight text-white leading-[0.88] uppercase`}>
-                  {secondLine.split("").map((char, idx) => (
-                    <span
-                      key={idx}
-                      className="typewriter-char-2 inline-block"
-                    >
-                      {char === " " ? "\u00A0" : char}
-                    </span>
-                  ))}
                 </TitleTag>
-                <span className="typewriter-caret inline-block w-[2.5px] sm:w-[4px] md:w-[6px] h-[0.7em] sm:h-[0.75em] bg-[#FFD400] ml-1 sm:ml-2 align-middle shadow-[0_0_12px_rgba(255,212,0,0.95)]" />
+                <span aria-hidden="true" className="typewriter-caret inline-block w-[2.5px] sm:w-[4px] md:w-[6px] h-[0.7em] sm:h-[0.75em] bg-[#FFD400] ml-1 sm:ml-2 align-middle shadow-[0_0_12px_rgba(255,212,0,0.95)]" />
               </div>
             </div>
           )}

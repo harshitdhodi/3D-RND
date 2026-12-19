@@ -37,15 +37,37 @@ export default function TalkToButton({
       window.Tawk_API?.hideWidget?.();
     };
 
-    const existingScript = document.querySelector(`script[src="${tawkSrc}"]`);
-    if (existingScript) return;
+    const loadTawk = () => {
+      if (document.querySelector(`script[src="${tawkSrc}"]`)) return;
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = tawkSrc;
+      script.charset = "UTF-8";
+      script.setAttribute("crossorigin", "*");
+      document.head.appendChild(script);
+    };
 
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = tawkSrc;
-    script.charset = "UTF-8";
-    script.setAttribute("crossorigin", "*");
-    document.head.appendChild(script);
+    const onFirstInteraction = () => {
+      loadTawk();
+      cleanup();
+    };
+
+    const cleanup = () => {
+      window.removeEventListener("pointerdown", onFirstInteraction);
+      window.removeEventListener("keydown", onFirstInteraction);
+      window.removeEventListener("scroll", onFirstInteraction);
+      window.clearTimeout(timer);
+    };
+
+    window.addEventListener("pointerdown", onFirstInteraction, { once: true, passive: true });
+    window.addEventListener("keydown", onFirstInteraction, { once: true, passive: true });
+    window.addEventListener("scroll", onFirstInteraction, { once: true, passive: true });
+    const timer = window.setTimeout(() => {
+      loadTawk();
+      cleanup();
+    }, 5000);
+
+    return cleanup;
   }, [tawkSrc]);
 
   const handleClick = () => {

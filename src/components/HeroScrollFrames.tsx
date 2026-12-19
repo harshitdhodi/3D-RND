@@ -31,6 +31,22 @@ export default function HeroScrollFrames({
   const loadedCountRef = useRef(0);
   const [isInitialReady, setIsInitialReady] = useState(false);
 
+  // Skip loader on repeat visits, reduced motion, or after 800ms cap
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hasSeenLoader = window.sessionStorage.getItem("hero_frames_seen") === "1";
+    if (prefersReducedMotion || hasSeenLoader) {
+      setIsInitialReady(true);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setIsInitialReady(true);
+      window.sessionStorage.setItem("hero_frames_seen", "1");
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Physics animation values for smooth scrubbing
   const targetFrameRef = useRef(1);
   const currentFrameRef = useRef(1);
@@ -281,7 +297,10 @@ export default function HeroScrollFrames({
 
       {/* Subtle Loading indicator if first frame is still preparing */}
       {!isInitialReady && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#050608] z-20">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center bg-[#050608]/80 z-20 transition-opacity duration-300"
+        >
           <div className="w-10 h-10 border-3 border-[#FFD400] border-t-transparent rounded-full animate-spin mb-3" />
           <span className="text-[11px] font-mono text-[#FFD400] tracking-widest uppercase">
             CALIBRATING MISSION FRAMES...

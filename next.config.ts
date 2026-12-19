@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     qualities: [75, 80],
     remotePatterns: [
       {
@@ -41,8 +43,50 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains; preload",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://embed.tawk.to https://*.tawk.to; connect-src 'self' https://www.google-analytics.com https://*.tawk.to wss://*.tawk.to https://www.admin.rndtechnosoft.com http://localhost:*; img-src 'self' data: blob: https: http://localhost:*; style-src 'self' 'unsafe-inline' https://*.tawk.to; font-src 'self' data: https://*.tawk.to; frame-src 'self' https://*.tawk.to;",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.rndtechnosoft.com",
+          },
+        ],
+        destination: "https://rndtechnosoft.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/webdevalopment/:path*",
+        destination: "/webdevelopment/:path*",
+        permanent: true,
+      },
       {
         source: "/portfolios",
         destination: "/portfolio",

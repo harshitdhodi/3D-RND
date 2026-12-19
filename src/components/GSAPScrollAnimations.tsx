@@ -123,29 +123,34 @@ export default function GSAPScrollAnimations() {
       );
 
       badges.forEach((badge) => {
-        if (!badge) return;
+        if (!badge || badge.offsetParent === null) return;
         if (badge.closest("#hero") || badge.closest("#directory") || badge.closest("[data-no-gsap]")) return;
 
-        gsap.fromTo(
-          badge,
-          {
-            opacity: 0,
-            y: 24,
-            scale: 0.92,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.8,
-            ease: "back.out(1.5)",
-            scrollTrigger: {
-              trigger: badge,
-              start: "top 90%",
-              toggleActions: "play none none none",
+        try {
+          gsap.fromTo(
+            badge,
+            {
+              opacity: 0,
+              y: 24,
+              scale: 0.92,
             },
-          }
-        );
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.8,
+              ease: "back.out(1.5)",
+              scrollTrigger: {
+                trigger: badge,
+                start: "top 90%",
+                toggleActions: "play none none none",
+              },
+            }
+          );
+        } catch {
+          // Fallback: ensure badge remains visible if ScrollTrigger fails to initialize
+          badge.style.opacity = "1";
+        }
       });
 
       // 3. ANIMS FOR SUPPORTING HEADLINE SUBTITLES & PARAGRAPHS

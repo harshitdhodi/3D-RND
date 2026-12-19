@@ -350,23 +350,20 @@ export default function CosmicProcessSection({
                       </div>
 
                       {/* Title: Show full title, tagline & desc when active, clean title when collapsed */}
-                      {isActive ? (
-                        <div className="space-y-2">
-                          <h3 className="font-bold font-[family-name:var(--font-syne)] text-xl sm:text-2xl xl:text-[24px] text-black uppercase leading-tight tracking-tight">
-                            <WaveText text={step.title} />
-                          </h3>
-                          <p className="text-xs sm:text-[13px] font-medium text-black/85 font-mono leading-snug">
-                            {step.tagline}
-                          </p>
-                          <p className="text-xs sm:text-[13.5px] xl:text-[14px] font-light leading-relaxed text-black font-[family-name:var(--font-jakarta)]">
-                            {step.desc}
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="font-bold text-xs uppercase opacity-85 mt-1.5 leading-snug">
-                          <WaveText text={step.title} delayOffset={idx * 2} />
-                        </div>
-                      )}
+                      <div className={isActive ? "space-y-2" : "hidden"}>
+                        <h3 className="font-bold font-[family-name:var(--font-syne)] text-xl sm:text-2xl xl:text-[24px] text-black uppercase leading-tight tracking-tight">
+                          <WaveText text={step.title} />
+                        </h3>
+                        <p className="text-xs sm:text-[13px] font-medium text-black/85 font-mono leading-snug">
+                          {step.tagline}
+                        </p>
+                        <p className="text-xs sm:text-[13.5px] xl:text-[14px] font-light leading-relaxed text-black font-[family-name:var(--font-jakarta)]">
+                          {step.desc}
+                        </p>
+                      </div>
+                      <div className={isActive ? "hidden" : "font-bold text-xs uppercase opacity-85 mt-1.5 leading-snug"}>
+                        <WaveText text={step.title} delayOffset={idx * 2} />
+                      </div>
                     </div>
 
                     {/* Bottom Deliverable Bar / Step Indicator */}
@@ -414,28 +411,26 @@ export default function CosmicProcessSection({
                       <span className="font-mono text-xs font-bold">0{idx + 1}</span>
                     </div>
 
-                    {isActive && (
-                      <div className="mt-3 pt-3 border-t border-black/15 space-y-2">
-                        <p className="text-xs sm:text-[13px] font-medium text-black/85 font-mono leading-snug">
-                          {step.tagline}
-                        </p>
-                        <p className="text-xs sm:text-[13.5px] leading-relaxed font-normal !font-normal text-black/80 font-[family-name:var(--font-jakarta)]">
-                          {step.desc}
-                        </p>
-                        <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-black/10">
-                          <span className="text-[10px] font-mono font-bold uppercase text-black/90">
-                            OUTPUT: {step.deliverable}
-                          </span>
-                          <Link
-                            href="#contact"
-                            className="px-3 py-1 bg-black text-[#FFD400] text-[11px] font-mono font-bold uppercase rounded inline-flex items-center gap-1"
-                          >
-                            <span>MORE DETAIL</span>
-                            <ArrowUpRight className="w-3 h-3" />
-                          </Link>
-                        </div>
+                    <div className={isActive ? "mt-3 pt-3 border-t border-black/15 space-y-2" : "hidden"}>
+                      <p className="text-xs sm:text-[13px] font-medium text-black/85 font-mono leading-snug">
+                        {step.tagline}
+                      </p>
+                      <p className="text-xs sm:text-[13.5px] leading-relaxed font-normal !font-normal text-black/80 font-[family-name:var(--font-jakarta)]">
+                        {step.desc}
+                      </p>
+                      <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-black/10">
+                        <span className="text-[10px] font-mono font-bold uppercase text-black/90">
+                          OUTPUT: {step.deliverable}
+                        </span>
+                        <Link
+                          href="#contact"
+                          className="px-3 py-1 bg-black text-[#FFD400] text-[11px] font-mono font-bold uppercase rounded inline-flex items-center gap-1"
+                        >
+                          <span>MORE DETAIL</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </Link>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
